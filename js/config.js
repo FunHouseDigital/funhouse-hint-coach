@@ -20,3 +20,7 @@ export function canRunModel() {
   const mem = nav.deviceMemory; // Chrome and Edge only, capped at 8
   return !phone && (mem === undefined || mem >= 4);
 }
+
+// True inside the Android app (android/ folder). The app files are inside the APK, so there is no service worker,
+// no model, no install button and no /eval page there. The Android wrapper adds "HintCoachApp/<version>" to the user agent.
+export const IN_APK = typeof navigator !== 'undefined' && /HintCoachApp\//.test(navigator.userAgent || '');

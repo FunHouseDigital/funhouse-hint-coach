@@ -1,12 +1,12 @@
 // Registers the service worker and fills the caches once, with progress.
 // The model goes straight from the network into the Cache API as a stream, so it is never held in memory.
-import { MODEL, canRunModel } from './config.js';
+import { MODEL, canRunModel, IN_APK } from './config.js';
 
 // Must match the names in sw.js. Bump the shell version on every release so updates arrive.
-const SHELL = 'hint-coach-shell-v7';
+const SHELL = 'hint-coach-shell-v8';
 const MODEL_CACHE = 'hint-coach-model-' + MODEL.sha256.slice(0, 8);
 const base = new URL('../', import.meta.url);
-const CORE_FILES = [
+export const CORE_FILES = [
   './', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'css/app.css', 'engine.js',
   'js/app.js', 'js/coach.js', 'js/config.js', 'js/model.js', 'js/offline.js', 'js/speech.js',
   'fonts/fredoka-latin-wght-normal.woff2', 'fonts/fredoka-latin-ext-wght-normal.woff2',
@@ -69,22 +69,24 @@ export async function cachedModelBlob(onGot) {
 }
 
 // Spoken hints are optional. If audio/index.json exists (see scripts/make-audio.js), save every clip it lists.
+// No index means no audio yet, which is fine. A clip that fails to download is an error: it is reported
+// and retried on the next load, so "Ready offline" is never shown with only some of the clips saved.
 async function cacheAudio(shell) {
-  try {
-    const iu = new URL('audio/index.json', base).href;
-    const r = await fetch(iu, { cache: 'no-store' });
-    if (!r.ok) return;
-    const idx = await r.clone().json();
-    await shell.put(iu, r);
-    const files = new Set([...Object.values(idx.en ?? {}), ...Object.values(idx.st ?? {})]);
-    for (const f of files) {
-      const u = new URL('audio/' + f, base).href;
-      if (!(await shell.match(u))) await putStream(shell, u, () => {});
-    }
-  } catch { /* no audio yet: the device voice is used instead */ }
+  const iu = new URL('audio/index.json', base).href;
+  let r;
+  try { r = await fetch(iu, { cache: 'no-store' }); } catch { return; }
+  if (!r.ok) return;
+  const idx = await r.clone().json();
+  await shell.put(iu, r);
+  const files = new Set([...Object.values(idx.en ?? {}), ...Object.values(idx.st ?? {})]);
+  for (const f of files) {
+    const u = new URL('audio/' + f, base).href;
+    if (!(await shell.match(u))) await putStream(shell, u, () => {});
+  }
 }
 
 export async function registerOffline(msgEl) {
+  if (IN_APK) { if (msgEl) msgEl.textContent = 'Installed app. Works with no internet.'; return; }
   if (!('serviceWorker' in navigator) || !('caches' in self)) { if (msgEl) msgEl.textContent = 'Offline mode not supported in this browser.'; return; }
   const say = (t) => { if (msgEl) msgEl.textContent = t; };
   // When a newer version takes over, reload once so the new app shows straight away. Only while no

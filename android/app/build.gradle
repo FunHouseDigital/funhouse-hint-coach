@@ -1,0 +1,53 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.funhousedigital.hintcoach'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+
+    defaultConfig {
+        applicationId 'com.funhousedigital.hintcoach'
+        minSdk 24            // Android 7.0. Needs a recent Android System WebView (Chrome 86 or newer).
+        targetSdk 34          // 35+ forces edge-to-edge layout; revisit with a real device before publishing to Google Play
+        versionCode 1
+        versionName '0.3.0'
+    }
+
+    // A release key is read from the environment (see android/README.md). Without one, the release build
+    // is signed with the throwaway debug key: fine for trying it, NOT for giving to learners.
+    def haveKey = System.getenv('KEYSTORE_FILE') != null
+    signingConfigs {
+        release {
+            if (haveKey) {
+                storeFile file(System.getenv('KEYSTORE_FILE'))
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig haveKey ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+    lint {
+        checkReleaseBuilds false   // run ./gradlew lint by hand when you want the report
+        abortOnError false
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    // The app files are plain text and small; keep them uncompressed-friendly and never touch .wasm or .woff2.
+    androidResources {
+        noCompress 'woff2', 'mp3', 'json', 'svg'
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.13.1'
+}

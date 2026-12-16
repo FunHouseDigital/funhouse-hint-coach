@@ -1,6 +1,6 @@
 import { loadPacks, allExercises, diagnose, stepLadder, newLadder, hintFor, doneMessage, sesothoFellBack, Session } from './coach.js';
 import { parseRoute, simulate } from '../engine.js';
-import { SIDES, canRunModel } from './config.js';
+import { SIDES, canRunModel, IN_APK } from './config.js';
 import { classify, ensureModel } from './model.js';
 import { registerOffline } from './offline.js';
 import { speak, stopSpeaking } from './speech.js';
@@ -59,6 +59,7 @@ async function readAloud(btn, text, l) {
 // ---------- start ----------
 async function init() {
   registerOffline($('cacheMsg'));
+  if (IN_APK) document.querySelector('a[href="eval/"]')?.setAttribute('hidden', ''); // the eval page needs the model, which is not in the app
   try { packs = await loadPacks(); } catch (e) { $('welcome').textContent = 'Could not load the exercises: ' + e.message; return; }
   list = allExercises(packs);
   const sel = $('exSel');
@@ -434,6 +435,8 @@ function afterClear(msg) {
 
 // ---------- export ----------
 function exportCsv() {
+  // Inside the Android app, blob downloads do not work. Hand the CSV to the app, which saves it and opens the share sheet.
+  if (IN_APK && globalThis.HintCoachApp?.shareCsv) { globalThis.HintCoachApp.shareCsv(`hint-coach-notes-${session.learner}.csv`, session.toCsv()); return; }
   const blob = new Blob([session.toCsv()], { type: 'text/csv' });
   const a = el('a', { href: URL.createObjectURL(blob), download: `hint-coach-notes-${session.learner}.csv` });
   document.body.append(a); a.click(); a.remove();

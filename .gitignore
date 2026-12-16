@@ -4,3 +4,12 @@ node_modules/
 *.gguf
 .test-tmp/
 out/
+
+# Android build
+android/app/src/main/assets/app/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.jks
+*.keystore

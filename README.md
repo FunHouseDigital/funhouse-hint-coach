@@ -42,9 +42,9 @@ What is different on phones and tablets (and any device with under 4 GB of memor
 - **No helper model.** The 491 MB model is never downloaded and its 29 MB runtime is not saved. The two sentence exercises use the keyword check (`engine.js`) and the CSV records `baseline` in the checked_by column. Route, sort and predict are checked by code exactly as on a laptop. This rule is `canRunModel()` in `js/config.js`.
 - **Small download.** About 2 MB of app files, fonts and Thuso pictures (more once the `audio/` clips are added).
 - **Small screens.** The layout is checked at 320, 360 and 412 px wide for all 12 exercises. Get hint stays at the bottom of the screen under the thumb.
-- **Voice.** Listen uses a clip from `audio/` if there is one, otherwise the phone's own text-to-speech voice.
+- **Voice.** Listen uses a clip from `audio/` if there is one (the clips are saved to the offline cache on phones too, about 8 MB), otherwise the phone's own text-to-speech voice.
 
-Not done yet: an installable `.apk` file that can be shared by Bluetooth, WhatsApp or SHAREit with no internet at all. That needs the Android build tools and a signing key owned by FunHouse Digital. The usual route is a Trusted Web Activity built from the hosted address (for example with PWABuilder or Bubblewrap).
+**Android app (APK) with no internet at all:** see [android/README.md](android/README.md). It is a small app that holds the whole Hint Coach, so a phone can install it from a file shared by Bluetooth, WhatsApp or SHAREit. Build it with the **Android APK** GitHub Action or on a PC with `node scripts/make-android-assets.js` and Gradle.
 
 ## Privacy design
 
@@ -64,7 +64,7 @@ Not done yet: an installable `.apk` file that can be shared by Bluetooth, WhatsA
 | Hint progress (level, diagnosis per exercise) | page memory (`ladder` in `js/app.js`) | gone | gone |
 | Language choice, learner code typed | page memory | gone (back to English) | gone |
 | /eval results | page memory (`report` in `eval/eval.js`) | gone | gone |
-| App files, packs, eval cases, model | Cache API (`hint-coach-shell-v7`, `hint-coach-model-74a4da8c`) | kept | kept |
+| App files, packs, eval cases, model | Cache API (`hint-coach-shell-v8`, `hint-coach-model-74a4da8c`) | kept | kept |
 | Service worker | browser service worker registration | kept | kept |
 | Exported CSV, JSON or counts .txt | the Downloads folder (only when someone presses a download button) | kept | kept |
 

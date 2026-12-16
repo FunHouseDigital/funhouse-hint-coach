@@ -37,15 +37,22 @@ export async function speak(text, lang = 'en', onStart = () => {}) {
   const file = clips[text];
   if (file) {
     try {
-      const a = new Audio(new URL('../audio/' + file, import.meta.url).href);
+      // The clip is read into memory first. Playing a blob works in every browser and in the Android app's
+      // WebView, which cannot answer the byte-range requests a media player would otherwise send.
+      const res = await fetch(new URL('../audio/' + file, import.meta.url));
+      if (!res.ok) throw new Error('clip missing');
+      const url = URL.createObjectURL(await res.blob());
+      const a = new Audio(url);
       player = a;
-      await new Promise((resolve, reject) => {
-        stopCurrent = () => { a.pause(); resolve(); };
-        a.onplaying = onStart;
-        a.onended = resolve;
-        a.onerror = () => reject(new Error('clip failed'));
-        a.play().catch(reject);
-      });
+      try {
+        await new Promise((resolve, reject) => {
+          stopCurrent = () => { a.pause(); resolve(); };
+          a.onplaying = onStart;
+          a.onended = resolve;
+          a.onerror = () => reject(new Error('clip failed'));
+          a.play().catch(reject);
+        });
+      } finally { URL.revokeObjectURL(url); }
       stopCurrent = null;
       return 'clip';
     } catch { /* fall through to the device voice */ }
