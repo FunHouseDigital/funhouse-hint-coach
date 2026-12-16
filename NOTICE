@@ -26,3 +26,23 @@ Third-party parts
    Package:     @wllama/wllama-compat 3.13.0 (npm), same author and repo as wllama
    Files:       vendor/wllama-compat/wllama.js, vendor/wllama-compat/wllama.wasm (unmodified)
    Licence:     MIT (as declared in the package's package.json). See vendor/wllama-compat/LICENCE.
+
+4. Fredoka (variable font, latin and latin-ext subsets) - headings and buttons
+   Package:     @fontsource-variable/fredoka 5.3.1 (npm), https://github.com/hafontia/Fredoka-One
+   Files:       fonts/fredoka-latin-wght-normal.woff2, fonts/fredoka-latin-ext-wght-normal.woff2 (unmodified)
+   Licence:     SIL Open Font License 1.1. Full text: licenses/Fredoka-OFL.txt
+
+5. Nunito (variable font, latin and latin-ext subsets) - reading text
+   Package:     @fontsource-variable/nunito 5.3.1 (npm), https://github.com/googlefonts/nunito
+   Files:       fonts/nunito-latin-wght-normal.woff2, fonts/nunito-latin-ext-wght-normal.woff2 (unmodified)
+   Licence:     SIL Open Font License 1.1. Full text: licenses/Nunito-OFL.txt
+
+6. Thuso the mascot (img/thuso/*.svg)
+   Source:      https://funhousedigital.com/images/thuso/ (FunHouse Digital's own artwork, unmodified)
+   Licence:     To be confirmed by FunHouse Digital. The MIT licence of the code does not by itself
+                cover the mascot artwork; the owner decides whether it is CC BY, all rights reserved, or other.
+
+7. Spoken hints (audio/*.mp3, only when generated with scripts/make-audio.js)
+   Source:      Amazon Polly, voice Ayanda (South African English), generated from the pack texts.
+   Terms:       AWS states there are no restrictions on storing and reusing speech Polly generates
+                (https://aws.amazon.com/polly/faqs/). The audio carries the same licence as the pack texts it reads (CC BY 4.0).

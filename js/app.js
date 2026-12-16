@@ -3,6 +3,7 @@ import { parseRoute, simulate } from '../engine.js';
 import { SIDES } from './config.js';
 import { classify, ensureModel } from './model.js';
 import { registerOffline } from './offline.js';
+import { speak, stopSpeaking } from './speech.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, attrs = {}, ...kids) => {
@@ -22,6 +23,7 @@ const ICONS = {
   R: '<path d="M15 5l5 5-5 5"/><path d="M20 10h-9a6 6 0 0 0-6 6v3"/>',
 };
 const icon = (k) => { const s = document.createElement('span'); s.className = 'ic'; s.setAttribute('aria-hidden', 'true'); s.innerHTML = `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>`; return s; };
+const speakerIcon = () => { const s = document.createElement('span'); s.className = 'ic'; s.setAttribute('aria-hidden', 'true'); s.innerHTML = '<svg class="ic" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'; return s; };
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const session = new Session();
@@ -35,6 +37,24 @@ let shown = new Map(); // "id:level" -> session row
 let lastHint = null; // { id, level, detail, row }
 let cache = null; // { key, result } so More help does not rerun the model
 let busy = false;
+
+// Thuso reacts: wave (new exercise), point (hint), think (waiting), cheer (done).
+function setCoach(pose) {
+  const c = $('coach');
+  if (!c || c.getAttribute('src').endsWith(`thuso-${pose}.svg`)) return;
+  c.setAttribute('src', `img/thuso/thuso-${pose}.svg`);
+  c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
+}
+
+// Read text aloud (clip or the device voice). One Listen button plays at a time.
+async function readAloud(btn, text, l) {
+  if (btn.getAttribute('aria-pressed') === 'true') { stopSpeaking(); return; }
+  for (const b of document.querySelectorAll('button.listen')) b.setAttribute('aria-pressed', 'false');
+  btn.setAttribute('aria-pressed', 'true');
+  const how = await speak(text, l);
+  btn.setAttribute('aria-pressed', 'false');
+  if (how === 'none') $('status').textContent = l === 'st' ? 'There is no Sesotho voice on this laptop yet.' : 'This laptop has no voice installed. Ask your facilitator.';
+}
 
 // ---------- start ----------
 async function init() {
@@ -58,6 +78,9 @@ async function init() {
   $('langEn').addEventListener('click', () => setLang('en'));
   $('langSt').addEventListener('click', () => setLang('st'));
   $('hintBtn').addEventListener('click', () => requestHint(false));
+  $('listenPrompt').append(speakerIcon(), 'Listen');
+  $('listenPrompt').addEventListener('click', () => readAloud($('listenPrompt'), cur.ex.prompt, 'en'));
+  if ('speechSynthesis' in self) speechSynthesis.getVoices(); // starts loading the device voices
   $('exportBtn').addEventListener('click', exportCsv);
   $('clearOneBtn').addEventListener('click', () => {
     if (!confirm(`Clear all notes for ${session.learner}? This cannot be undone.`)) return;
@@ -82,6 +105,7 @@ function setLang(l) {
 
 function openExercise(i) {
   cur = list[i];
+  stopSpeaking(); setCoach('wave');
   ladder = newLadder(); shown = new Map(); lastHint = null; cache = null;
   $('exTitle').textContent = cur.ex.title;
   $('exPrompt').textContent = cur.ex.prompt;
@@ -103,8 +127,9 @@ function routeScreen(root, ex) {
   const cards = [];
   let ran = false;
   const grid = el('div', { class: 'grid', role: 'img', 'aria-label': 'Grid, columns A to D, rows 1 to 4. A1 is bottom left.' });
-  const capArrow = el('span', { 'aria-hidden': 'true' }); capArrow.innerHTML = '<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M12 3l8 17-8-4-8 4z" fill="#fff"/></svg>';
-  const cap = el('div', { class: 'cap' }, capArrow);
+  const face = el('span', { class: 'face', 'aria-hidden': 'true' });
+  face.innerHTML = '<svg viewBox="0 0 40 40"><circle cx="14" cy="17" r="6" fill="#fff"/><circle cx="26" cy="17" r="6" fill="#fff"/><circle cx="15.5" cy="17.5" r="3" fill="#0b3d7a"/><circle cx="27.5" cy="17.5" r="3" fill="#0b3d7a"/><path d="M13 27q7 6 14 0" fill="none" stroke="#f2b705" stroke-width="3" stroke-linecap="round"/></svg>';
+  const cap = el('div', { class: 'cap' }, face, el('span', { class: 'dir', 'aria-hidden': 'true' }));
   const [sc, sr] = [ex.start.sq.charCodeAt(0) - 65, Number(ex.start.sq.slice(1)) - 1];
   for (let r = ex.grid.rows - 1; r >= 0; r--) {
     for (let c = 0; c < ex.grid.cols; c++) {
@@ -117,7 +142,7 @@ function routeScreen(root, ex) {
   const place = (sq, facing, off = false) => {
     const c = sq.charCodeAt(0) - 65; const r = Number(sq.slice(1)) - 1;
     cap.style.left = `calc(${c} * (var(--cell) + var(--gap)))`; cap.style.top = `calc(${ex.grid.rows - 1 - r} * (var(--cell) + var(--gap)))`;
-    cap.firstChild.style.transform = `rotate(${{ N: 0, E: 90, S: 180, W: 270 }[facing]}deg)`;
+    cap.lastChild.style.transform = `rotate(${{ N: 0, E: 90, S: 180, W: 270 }[facing]}deg)`;
     cap.classList.toggle('off', off);
   };
   place(ex.start.sq, ex.start.facing);
@@ -171,18 +196,67 @@ function routeScreen(root, ex) {
 }
 
 // ---------- sort ----------
+const MAT_ICONS = {
+  INPUT: '<path d="M3 12h10M9 8l4 4-4 4"/><rect x="15" y="5" width="6" height="14" rx="2"/>',
+  PROCESSING: '<circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+  OUTPUT: '<rect x="3" y="5" width="6" height="14" rx="2"/><path d="M11 12h10M17 8l4 4-4 4"/>',
+  STORAGE: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+};
+const matIcon = (bin) => { const s = document.createElement('span'); s.className = 'ic'; s.setAttribute('aria-hidden', 'true'); s.innerHTML = `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${MAT_ICONS[bin] ?? ''}</svg>`; return s; };
+
+// Tap a card, then tap a mat. Or drag a card onto a mat (mouse, finger or pen). Both ways give the same answer.
 function sortScreen(root, ex) {
   const place = {}; // item id -> bin
   let picked = null;
+  let lastDrag = 0;
   const wrap = el('div', { class: 'sortwrap' });
+  const put = (id, bin) => { if (bin) place[id] = bin; else delete place[id]; picked = null; $('status').textContent = ''; answerChanged(); draw(); };
+  const zoneAt = (x, y) => document.elementFromPoint(x, y)?.closest('.mat, .pool') ?? null;
+  const startDrag = (e, it, btn) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const x0 = e.clientX; const y0 = e.clientY;
+    let ghost = null; let over = null;
+    const mark = (z) => { if (over !== z) { over?.classList.remove('over'); over = z; over?.classList.add('over'); } };
+    const move = (ev) => {
+      if (!ghost) {
+        if (Math.hypot(ev.clientX - x0, ev.clientY - y0) < 8) return;
+        ghost = btn.cloneNode(true); ghost.classList.add('ghost'); ghost.removeAttribute('aria-pressed'); document.body.append(ghost); btn.classList.add('dragging');
+      }
+      ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px';
+      mark(zoneAt(ev.clientX, ev.clientY));
+    };
+    const end = (ev) => {
+      btn.removeEventListener('pointermove', move); btn.removeEventListener('pointerup', end); btn.removeEventListener('pointercancel', end);
+      mark(null);
+      if (!ghost) return;
+      ghost.remove();
+      lastDrag = performance.now();
+      const z = ev.type === 'pointerup' ? zoneAt(ev.clientX, ev.clientY) : null;
+      if (z) put(it.id, z.classList.contains('mat') ? z.dataset.bin : null); else btn.classList.remove('dragging');
+    };
+    btn.setPointerCapture?.(e.pointerId);
+    btn.addEventListener('pointermove', move); btn.addEventListener('pointerup', end); btn.addEventListener('pointercancel', end);
+  };
+  const part = (it) => {
+    const b = el('button', { type: 'button', class: 'part', 'aria-pressed': String(picked === it.id) }, it.label);
+    b.addEventListener('click', () => { if (performance.now() - lastDrag < 400) return; picked = picked === it.id ? null : it.id; draw(); });
+    b.addEventListener('pointerdown', (e) => startDrag(e, it, b));
+    return b;
+  };
   const draw = () => {
-    const part = (it) => el('button', { type: 'button', class: 'part', 'aria-pressed': String(picked === it.id), onclick: () => { picked = picked === it.id ? null : it.id; draw(); } }, it.label);
     const pool = el('div', { class: 'pool', 'aria-label': 'Part cards waiting' }, ex.items.filter((i) => !place[i.id]).map(part));
-    const mats = el('div', { class: 'mats' }, (ex.bins ?? SIDES).map((b) => el('div', { class: 'mat' },
-      el('button', { type: 'button', class: 'name', 'aria-label': 'Put the chosen card on ' + b, onclick: () => { if (!picked) { $('status').textContent = 'Tap a card first.'; return; } place[picked] = b; picked = null; $('status').textContent = ''; answerChanged(); draw(); } }, b),
-      el('div', { class: 'in' }, ex.items.filter((i) => place[i.id] === b).map(part)))));
-    const back = el('button', { type: 'button', onclick: () => { if (picked) { delete place[picked]; picked = null; answerChanged(); draw(); } } }, 'Move chosen card back');
-    wrap.replaceChildren(el('p', { class: 'small' }, 'Tap a card. Then tap a mat.'), pool, mats, back);
+    const mats = el('div', { class: 'mats' }, (ex.bins ?? SIDES).map((b) => el('div', {
+      class: 'mat', 'data-bin': b,
+      onclick: (e) => {
+        if (e.target.closest('.part')) return;
+        if (!picked) { $('status').textContent = 'Tap a card first, or drag a card onto the mat.'; return; }
+        put(picked, b);
+      },
+    },
+    el('button', { type: 'button', class: 'name', 'aria-label': 'Put the chosen card on ' + b }, matIcon(b), b),
+    el('div', { class: 'in' }, ex.items.filter((i) => place[i.id] === b).map(part)))));
+    const back = el('button', { type: 'button', onclick: () => { if (picked) put(picked, null); } }, 'Move chosen card back');
+    wrap.replaceChildren(el('p', { class: 'sorthelp small' }, 'Tap a card, then tap a mat. Or drag the card onto a mat.'), pool, mats, back);
   };
   draw();
   root.append(wrap);
@@ -190,13 +264,45 @@ function sortScreen(root, ex) {
 }
 
 // ---------- predict ----------
-function predictScreen(root) {
-  const x = el('input', { id: 'px', type: 'number', inputmode: 'numeric', step: '1', oninput: answerChanged });
-  const y = el('input', { id: 'py', type: 'number', inputmode: 'numeric', step: '1', oninput: answerChanged });
-  root.append(el('div', { class: 'fields' },
-    el('div', {}, el('label', { for: 'px' }, 'x'), x), el('div', {}, el('label', { for: 'py' }, 'y'), y)));
+// The stage is drawn like the Scratch stage (x -240 to 240, y -180 to 180) so the numbers mean something.
+// Your own guess is plotted as you type. The right answer is never drawn.
+function predictScreen(root, ex) {
+  const m = /starts? at x\s*(-?\d+),?\s*y\s*(-?\d+)/i.exec(ex.prompt ?? '');
+  const start = m ? { x: Number(m[1]), y: Number(m[2]) } : null;
+  const gx = [-200, -100, 0, 100, 200]; const gy = [-100, 0, 100];
+  const plane = el('div');
+  plane.innerHTML = `<svg class="plane" viewBox="-262 -198 524 396" role="img" aria-label="The stage. x runs from -240 to 240 and y from -180 to 180.">
+    <rect x="-240" y="-180" width="480" height="360" fill="#f6fcfe"/>
+    ${gx.map((v) => `<line class="${v === 0 ? 'axis' : 'gl'}" x1="${v}" y1="-180" x2="${v}" y2="180"/>`).join('')}
+    ${gy.map((v) => `<line class="${v === 0 ? 'axis' : 'gl'}" x1="-240" y1="${-v}" x2="240" y2="${-v}"/>`).join('')}
+    ${gx.filter((v) => v).map((v) => `<text x="${v}" y="${v === -200 ? 28 : 16}" text-anchor="middle">${v}</text>`).join('')}
+    ${gy.filter((v) => v).map((v) => `<text x="-6" y="${-v + 5}" text-anchor="end">${v}</text>`).join('')}
+    <rect x="-240" y="-180" width="480" height="360" fill="none" stroke="#0b3d7a" stroke-width="3" rx="6"/>
+    ${start ? `<circle class="start" cx="${start.x}" cy="${-start.y}" r="11"/><text class="lbl" x="${start.x}" y="${-start.y - 18}" text-anchor="middle">start</text>` : ''}
+    <g class="g" style="display:none"><circle class="guess" cx="0" cy="0" r="11"/><text class="lbl" x="0" y="-18" text-anchor="middle">you</text></g>
+  </svg>`;
+  const g = plane.querySelector('.g');
+  const input = (id) => el('input', { id, type: 'number', inputmode: 'numeric', step: '1', oninput: changed });
+  const x = input('px'); const y = input('py');
+  const num = (i) => (i.value === '' ? NaN : Number(i.value));
+  const note = el('p', { class: 'planehelp' });
+  function changed() {
+    answerChanged();
+    const vx = num(x); const vy = num(y);
+    const on = Number.isFinite(vx) && Number.isFinite(vy) && Math.abs(vx) <= 240 && Math.abs(vy) <= 180;
+    g.style.display = on ? '' : 'none';
+    if (on) { g.querySelector('circle').setAttribute('cx', vx); g.querySelector('circle').setAttribute('cy', -vy); g.querySelector('text').setAttribute('x', vx); g.querySelector('text').setAttribute('y', -vy - 18); }
+    note.textContent = on ? `Your guess: x ${vx}, y ${vy}.` : 'Type x and y, or use the + and - buttons. Your guess shows on the stage.';
+  }
+  const field = (name, inp, startVal) => el('div', {}, el('label', { for: inp.id }, name),
+    el('div', { class: 'stepper' },
+      el('button', { type: 'button', 'aria-label': `${name} down by 5`, onclick: () => { inp.value = (Number.isFinite(num(inp)) ? num(inp) : startVal) - 5; changed(); } }, '\u2212'),
+      inp,
+      el('button', { type: 'button', 'aria-label': `${name} up by 5`, onclick: () => { inp.value = (Number.isFinite(num(inp)) ? num(inp) : startVal) + 5; changed(); } }, '+')));
+  root.append(el('div', { class: 'predict' }, plane, el('div', { class: 'controls' }, el('div', { class: 'fields' }, field('x', x, start?.x ?? 0), field('y', y, start?.y ?? 0)), note)));
+  changed();
   return () => {
-    const vx = x.value === '' ? NaN : Number(x.value); const vy = y.value === '' ? NaN : Number(y.value);
+    const vx = num(x); const vy = num(y);
     return { ok: Number.isFinite(vx) && Number.isFinite(vy), value: { x: vx, y: vy }, why: 'Type a number in both boxes.' };
   };
 }
@@ -251,6 +357,7 @@ async function runDiagnose(value) {
   // Sentence: first use loads the model, with progress. Thinking timer while the model answers.
   const box = $('status');
   let timer;
+  setCoach('think');
   try {
     const bar = el('progress', { max: '100', value: '0', 'aria-label': 'Loading the helper model' });
     const label = el('div', {}, 'Loading the helper model (one time)');
@@ -279,7 +386,10 @@ function renderHint() {
     for (const b of box.querySelectorAll('button.rate')) b.setAttribute('aria-pressed', String(b.dataset.rating === v));
     noted.textContent = notedText(v);
   } }, v === 'helpful' ? 'Helpful' : 'Not helpful');
-  box.replaceChildren(head, el('p', {}, text), el('div', { class: 'row' },
+  const spoken = lang === 'st' && !sesothoFellBack(cur.pack, id, level) ? 'st' : 'en';
+  const listen = el('button', { type: 'button', class: 'listen', 'aria-pressed': 'false', onclick: () => readAloud(listen, text, spoken) }, speakerIcon(), 'Listen');
+  setCoach('point');
+  box.replaceChildren(head, el('p', {}, text), el('div', { class: 'row' }, listen,
     el('button', { type: 'button', class: 'primary', onclick: () => requestHint(true) }, level < 3 ? 'More help' : 'Still stuck?'),
     rate('helpful'), rate('not helpful'), noted));
   reveal();
@@ -293,6 +403,7 @@ function notedText(rating) {
 
 function showDone(result) {
   once('done', { event: 'done', checkedBy: result.checkedBy });
+  setCoach('cheer');
   const box = $('hintBox');
   box.replaceChildren(el('p', { class: 'done' }, doneMessage(cur.pack, lang)));
   if (lang === 'st' && !cur.pack.done.st) box.append(el('span', { class: 'tag' }, 'English until the Sesotho is checked'));
@@ -300,6 +411,7 @@ function showDone(result) {
 }
 function showAsk(result) {
   once('ask', { event: 'ask_facilitator', diagnosis: ladder.diag, checkedBy: result.checkedBy });
+  setCoach('think');
   $('hintBox').replaceChildren(el('p', { class: 'ask' }, 'Ask your facilitator.'));
   reveal();
 }

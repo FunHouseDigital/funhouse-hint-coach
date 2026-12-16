@@ -19,6 +19,16 @@ It runs in the browser on the laptop itself. It needs no internet after the firs
 - Every hint has Helpful / Not helpful buttons. A tapped button turns green with a tick and the app says "Thanks. Noted: ...". Tapping the other one changes the answer (last tap wins). Each rating is saved on that hint's row (exercise id and hint level) and appears in the CSV ating column. "Clear this learner's record" removes the ratings too.
 - **/eval/** page: runs the synthetic test cases. Route, sort and predict cases show pass or fail. Sentence cases run both the model and the keyword check side by side. It shows counts, for example "model X of N, keyword baseline Y of N", and timings (median and slowest model call), plus peak memory when the browser reports it. It shows no percentages and makes no accuracy claim. "Download full report" saves a JSON file and "Download counts (.txt)" saves the counts only.
 
+## Look, fonts, mascot and voice
+
+- **Look.** FunHouse brand colours (navy, teal, gold, sky), chunky buttons, big touch targets, phone first. All in `css/app.css`.
+- **Fonts.** Fredoka (headings, buttons) and Nunito (reading text), both SIL OFL, as local files in `fonts/`. Latin and Latin Extended, so Sesotho letters such as ê, ô and š show correctly. No web fonts are fetched.
+- **Thuso.** The FunHouse mascot, in `img/thuso/` (copied unmodified from funhousedigital.com). He waves on a new exercise, points when a hint shows, thinks while the model works and cheers on "Well done". Check the licence note in `NOTICE` (item 6).
+- **Sort.** Tap a card then a mat, or drag a card onto a mat (mouse, finger or pen).
+- **Predict.** A stage drawn like the Scratch stage (x -240 to 240, y -180 to 180) plots the learner's own guess as they type or use the + and - buttons. The right answer is never drawn.
+- **Listen.** Every question and hint has a Listen button. It plays a clip from `audio/` when one exists, otherwise the laptop's or phone's own voice (it prefers South African English), otherwise it says no voice is installed.
+- **Making the voice clips.** On a PC with the AWS CLI set up: `node scripts/make-audio.js --dry` shows what would be spoken, then `node scripts/make-audio.js` makes the clips with Amazon Polly (voice Ayanda, South African English, neural). It skips clips that already exist. Commit the new `audio/` folder; the USB pack and the offline cache pick it up. Amazon Polly has no Sesotho voice, so Sesotho needs recordings from a Sesotho speaker (add them to `audio/index.json` under `st`).
+
 ## Privacy design
 
 - Nothing leaves the device. The app makes no network calls except fetching its own files from the same place it was opened from. No analytics, no external fonts, no CDNs.
@@ -37,7 +47,7 @@ It runs in the browser on the laptop itself. It needs no internet after the firs
 | Hint progress (level, diagnosis per exercise) | page memory (`ladder` in `js/app.js`) | gone | gone |
 | Language choice, learner code typed | page memory | gone (back to English) | gone |
 | /eval results | page memory (`report` in `eval/eval.js`) | gone | gone |
-| App files, packs, eval cases, model | Cache API (`hint-coach-shell-v5`, `hint-coach-model-74a4da8c`) | kept | kept |
+| App files, packs, eval cases, model | Cache API (`hint-coach-shell-v6`, `hint-coach-model-74a4da8c`) | kept | kept |
 | Service worker | browser service worker registration | kept | kept |
 | Exported CSV, JSON or counts .txt | the Downloads folder (only when someone presses a download button) | kept | kept |
 

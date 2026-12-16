@@ -20,12 +20,14 @@ const sum = await new Promise((res, rej) => { const h = createHash('sha256'); cr
 if (sum !== MODEL.sha256) { console.error('Model sha256 mismatch. Delete it and run fetch-model again.'); process.exit(1); }
 
 rmSync(out, { recursive: true, force: true });
-const files = [...SHELL_FILES.filter((f) => !f.endsWith('/')), 'sw.js', 'LICENSE', 'LICENSE-packs', 'vendor/wllama/LICENCE', 'vendor/wllama-compat/LICENCE', 'vendor/README.md', 'NOTICE', 'licenses/Qwen2.5-0.5B-Instruct-LICENSE.txt', MODEL.path];
+const files = [...SHELL_FILES.filter((f) => !f.endsWith('/')), 'sw.js', 'LICENSE', 'LICENSE-packs', 'vendor/wllama/LICENCE', 'vendor/wllama-compat/LICENCE', 'vendor/README.md', 'NOTICE', 'licenses/Qwen2.5-0.5B-Instruct-LICENSE.txt', 'licenses/Fredoka-OFL.txt', 'licenses/Nunito-OFL.txt', MODEL.path];
 for (const f of files) {
   const dest = join(out, 'app', f);
   mkdirSync(dirname(dest), { recursive: true });
   cpSync(join(root, f), dest);
 }
+// Spoken hints, if they have been generated (node scripts/make-audio.js).
+if (existsSync(join(root, 'audio'))) cpSync(join(root, 'audio'), join(out, 'app', 'audio'), { recursive: true });
 cpSync(join(root, 'usb', 'Start Hint Coach.cmd'), join(out, 'Start Hint Coach.cmd'));
 cpSync(join(root, 'docs', 'testing'), join(out, 'testing'), { recursive: true });
 // The model's licence and the NOTICE also sit right next to the model file.

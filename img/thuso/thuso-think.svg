@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" width="240" height="280" role="img" aria-labelledby="t d">
+  <title id="t">Thuso thinking</title>
+  <desc id="d">Thuso, the FunHouse Digital mascot, thinking with a hand on the chin and eyes looking up.</desc>
+  <g fill="none" stroke-linecap="round" stroke-width="9">
+    <path d="M95 215V248" stroke="#0b3d7a"/><path d="M80 252H102" stroke="#0b3d7a"/>
+    <path d="M145 215V248" stroke="#0e8ba8"/><path d="M130 252H152" stroke="#0e8ba8"/>
+  </g>
+  <path d="M60 122Q44 136 36 154" fill="none" stroke="#0b3d7a" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="34" cy="158" r="7" fill="#0b3d7a"/>
+  <path d="M60 60H118V82H84V110H112V132H84V215H60Z" fill="#0b3d7a"/>
+  <path d="M122 60H150Q190 60 190 137Q190 215 150 215H122ZM146 82V193Q166 193 166 137Q166 82 146 82Z" fill="#0e8ba8" fill-rule="evenodd"/>
+  <!-- thought bubbles -->
+  <circle cx="200" cy="58" r="4" fill="#f2b705"/><circle cx="212" cy="42" r="6" fill="#f2b705"/>
+  <circle cx="226" cy="22" r="11" fill="#fff" stroke="#f2b705" stroke-width="3"/>
+  <path d="M222 18q0-5 4-5t4 4q0 3-4 4v3M226 30v.5" fill="none" stroke="#0b3d7a" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M124 70l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z" fill="#f2b705"/>
+  <!-- raised eyebrow -->
+  <path d="M90 127q12-9 24 0" fill="none" stroke="#0b3d7a" stroke-width="4" stroke-linecap="round"/>
+  <!-- eyes looking up and to the side -->
+  <circle cx="102" cy="150" r="16" fill="#fff" stroke="#0b3d7a" stroke-width="3"/><circle cx="146" cy="150" r="16" fill="#fff" stroke="#0b3d7a" stroke-width="3"/>
+  <circle cx="107" cy="145" r="7" fill="#0b3d7a"/><circle cx="151" cy="145" r="7" fill="#0b3d7a"/>
+  <circle cx="110" cy="142" r="2.5" fill="#f2b705"/><circle cx="154" cy="142" r="2.5" fill="#f2b705"/>
+  <!-- "hmm" mouth -->
+  <path d="M113 186q9-5 19 0" fill="none" stroke="#f2b705" stroke-width="5" stroke-linecap="round"/>
+  <!-- right arm bent, hand on chin -->
+  <!-- white edge so the teal arm reads in front of the teal D -->
+  <path d="M190 128Q210 176 168 202Q148 210 130 205" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+  <path d="M190 128Q210 176 168 202Q148 210 130 205" fill="none" stroke="#0e8ba8" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="124" cy="203" r="10" fill="#fff"/>
+  <circle cx="124" cy="203" r="8" fill="#0e8ba8"/>
+  <path d="M118 197q6-4 12 0" fill="none" stroke="#0b3d7a" stroke-width="2" stroke-linecap="round"/>
+</svg>

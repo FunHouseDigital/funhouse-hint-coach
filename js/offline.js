@@ -3,12 +3,16 @@
 import { MODEL } from './config.js';
 
 // Must match the names in sw.js. Bump the shell version on every release so updates arrive.
-const SHELL = 'hint-coach-shell-v5';
+const SHELL = 'hint-coach-shell-v6';
 const MODEL_CACHE = 'hint-coach-model-' + MODEL.sha256.slice(0, 8);
 const base = new URL('../', import.meta.url);
 export const SHELL_FILES = [
   './', 'index.html', 'manifest.webmanifest', 'icon.svg', 'css/app.css', 'engine.js',
-  'js/app.js', 'js/coach.js', 'js/config.js', 'js/model.js', 'js/offline.js',
+  'js/app.js', 'js/coach.js', 'js/config.js', 'js/model.js', 'js/offline.js', 'js/speech.js',
+  'fonts/fredoka-latin-wght-normal.woff2', 'fonts/fredoka-latin-ext-wght-normal.woff2',
+  'fonts/nunito-latin-wght-normal.woff2', 'fonts/nunito-latin-ext-wght-normal.woff2',
+  'img/thuso/thuso-wave.svg', 'img/thuso/thuso-point.svg', 'img/thuso/thuso-think.svg', 'img/thuso/thuso-cheer.svg',
+  'img/thuso/thuso-wave-dark.svg', 'img/thuso/thuso-cheer-dark.svg',
   'vendor/wllama/index.js', 'vendor/wllama/wllama.wasm',
   'vendor/wllama-compat/wllama.js', 'vendor/wllama-compat/wllama.wasm',
   'packs/t1-l1.json', 'packs/t2-l1.json', 'packs/t3-l1.json', 'packs/g910-t1-l1.json',
@@ -59,6 +63,22 @@ export async function cachedModelBlob(onGot) {
   return blob;
 }
 
+// Spoken hints are optional. If audio/index.json exists (see scripts/make-audio.js), save every clip it lists.
+async function cacheAudio(shell) {
+  try {
+    const iu = new URL('audio/index.json', base).href;
+    const r = await fetch(iu, { cache: 'no-store' });
+    if (!r.ok) return;
+    const idx = await r.clone().json();
+    await shell.put(iu, r);
+    const files = new Set([...Object.values(idx.en ?? {}), ...Object.values(idx.st ?? {})]);
+    for (const f of files) {
+      const u = new URL('audio/' + f, base).href;
+      if (!(await shell.match(u))) await putStream(shell, u, () => {});
+    }
+  } catch { /* no audio yet: the device voice is used instead */ }
+}
+
 export async function registerOffline(msgEl) {
   if (!('serviceWorker' in navigator) || !('caches' in self)) { if (msgEl) msgEl.textContent = 'Offline mode not supported in this browser.'; return; }
   const say = (t) => { if (msgEl) msgEl.textContent = t; };
@@ -82,6 +102,7 @@ export async function registerOffline(msgEl) {
       const u = new URL(f, base).href;
       if (!(await shell.match(u))) await putStream(shell, u, () => {});
     }
+    await cacheAudio(shell);
     let last = 0;
     await ensureModelCached((got) => {
       if (performance.now() - last > 500) { last = performance.now(); say(`Saving for offline: helper model ${Math.round((got / MODEL.bytes) * 100)}%`); }
