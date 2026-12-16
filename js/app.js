@@ -16,6 +16,12 @@ const el = (tag, attrs = {}, ...kids) => {
   for (const k of kids.flat()) if (k != null) n.append(k);
   return n;
 };
+const ICONS = {
+  F: '<path d="M12 20V5M5 11l7-7 7 7"/>',
+  L: '<path d="M9 5L4 10l5 5"/><path d="M4 10h9a6 6 0 0 1 6 6v3"/>',
+  R: '<path d="M15 5l5 5-5 5"/><path d="M20 10h-9a6 6 0 0 0-6 6v3"/>',
+};
+const icon = (k) => { const s = document.createElement('span'); s.className = 'ic'; s.setAttribute('aria-hidden', 'true'); s.innerHTML = `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>`; return s; };
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const session = new Session();
@@ -97,7 +103,8 @@ function routeScreen(root, ex) {
   const cards = [];
   let ran = false;
   const grid = el('div', { class: 'grid', role: 'img', 'aria-label': 'Grid, columns A to D, rows 1 to 4. A1 is bottom left.' });
-  const cap = el('div', { class: 'cap' }, el('span', { 'aria-hidden': 'true' }, '\u25B2'));
+  const capArrow = el('span', { 'aria-hidden': 'true' }); capArrow.innerHTML = '<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M12 3l8 17-8-4-8 4z" fill="#fff"/></svg>';
+  const cap = el('div', { class: 'cap' }, capArrow);
   const [sc, sr] = [ex.start.sq.charCodeAt(0) - 65, Number(ex.start.sq.slice(1)) - 1];
   for (let r = ex.grid.rows - 1; r >= 0; r--) {
     for (let c = 0; c < ex.grid.cols; c++) {
@@ -109,7 +116,7 @@ function routeScreen(root, ex) {
   grid.append(cap);
   const place = (sq, facing, off = false) => {
     const c = sq.charCodeAt(0) - 65; const r = Number(sq.slice(1)) - 1;
-    cap.style.left = c * 68 + 'px'; cap.style.top = (ex.grid.rows - 1 - r) * 68 + 'px';
+    cap.style.left = `calc(${c} * (var(--cell) + var(--gap)))`; cap.style.top = `calc(${ex.grid.rows - 1 - r} * (var(--cell) + var(--gap)))`;
     cap.firstChild.style.transform = `rotate(${{ N: 0, E: 90, S: 180, W: 270 }[facing]}deg)`;
     cap.classList.toggle('off', off);
   };
@@ -120,7 +127,7 @@ function routeScreen(root, ex) {
   const steps = ex.allowRepeat ? el('select', { id: 'steps', 'aria-label': 'Forward steps' }, [1, 2, 3, 4, 5].map((n) => el('option', { value: n }, 'Forward ' + n))) : null;
   const label = (c) => (c.a === 'F' ? 'Forward' + (c.n > 1 ? ' ' + c.n : '') : c.a === 'L' ? 'Turn Left' : 'Turn Right');
   const draw = (now = -1) => {
-    seq.replaceChildren(...cards.map((c, i) => el('span', { class: 'chip' + (i === now ? ' now' : '') }, label(c))));
+    seq.replaceChildren(...cards.map((c, i) => el('span', { class: 'chip' + (i === now ? ' now' : '') }, icon(c.a), label(c))));
     const over = ex.maxCards && cards.length > ex.maxCards;
     count.textContent = `Cards: ${cards.length}${ex.maxCards ? ' of ' + ex.maxCards : ''}`;
     count.className = 'count' + (over ? ' over' : '');
@@ -129,9 +136,9 @@ function routeScreen(root, ex) {
   const add = (card) => edit(() => { if (cards.length < 30) cards.push(card); });
   root.append(el('div', { class: 'route' }, grid, el('div', { class: 'cards' },
     el('div', { class: 'cardrow' },
-      el('button', { type: 'button', onclick: () => add({ a: 'F', n: steps ? Number(steps.value) : 1 }) }, steps ? 'Forward' : 'Forward'), steps,
-      el('button', { type: 'button', onclick: () => add({ a: 'L' }) }, 'Turn Left'),
-      el('button', { type: 'button', onclick: () => add({ a: 'R' }) }, 'Turn Right')),
+      el('button', { type: 'button', onclick: () => add({ a: 'F', n: steps ? Number(steps.value) : 1 }) }, icon('F'), 'Forward'), steps,
+      el('button', { type: 'button', onclick: () => add({ a: 'L' }) }, icon('L'), 'Turn Left'),
+      el('button', { type: 'button', onclick: () => add({ a: 'R' }) }, icon('R'), 'Turn Right')),
     seq, count,
     el('div', { class: 'cardrow' },
       el('button', { type: 'button', onclick: () => edit(() => cards.pop()) }, 'Remove last'),
@@ -275,7 +282,10 @@ function renderHint() {
   box.replaceChildren(head, el('p', {}, text), el('div', { class: 'row' },
     el('button', { type: 'button', class: 'primary', onclick: () => requestHint(true) }, level < 3 ? 'More help' : 'Still stuck?'),
     rate('helpful'), rate('not helpful'), noted));
+  reveal();
 }
+
+function reveal() { $('hintBox').scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' }); }
 
 function notedText(rating) {
   return rating === 'helpful' ? 'Thanks. Noted: helpful.' : rating === 'not helpful' ? 'Thanks. Noted: not helpful.' : '';
@@ -286,10 +296,12 @@ function showDone(result) {
   const box = $('hintBox');
   box.replaceChildren(el('p', { class: 'done' }, doneMessage(cur.pack, lang)));
   if (lang === 'st' && !cur.pack.done.st) box.append(el('span', { class: 'tag' }, 'English until the Sesotho is checked'));
+  reveal();
 }
 function showAsk(result) {
   once('ask', { event: 'ask_facilitator', diagnosis: ladder.diag, checkedBy: result.checkedBy });
   $('hintBox').replaceChildren(el('p', { class: 'ask' }, 'Ask your facilitator.'));
+  reveal();
 }
 function once(k, row) {
   if (shown.has(k)) return;
