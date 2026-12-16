@@ -17,20 +17,60 @@ permission**, so it cannot send anything anywhere.
 
 ## Build it yourself, no Android tools needed (GitHub Actions)
 
-1. Make a release key once, on any PC with Java (**keep the file and its passwords safe: without the same key
-   you can never update an installed copy**):
+### Step 1: make the release key (once, on a Windows PC)
+
+The key is the app's signature. **Phones only accept an update if it is signed with the same key, so if you lose it,
+every installed copy must be deleted and installed again.** Make it once, back it up twice, and never share it.
+
+1. Install Java (one time). Open **PowerShell** and run:
 
    ```
-   keytool -genkeypair -v -keystore hintcoach-release.jks -alias hintcoach -keyalg RSA -keysize 2048 -validity 10000
-   base64 -w0 hintcoach-release.jks
+   winget install EclipseAdoptium.Temurin.17.JDK
    ```
 
-   (On Windows PowerShell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes("hintcoach-release.jks"))`)
-2. In the GitHub repo open Settings > Secrets and variables > Actions and add four secrets:
-   `ANDROID_KEYSTORE_BASE64` (the base64 text), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` (`hintcoach`),
-   `ANDROID_KEY_PASSWORD`.
-3. Open the Actions tab, choose **Android APK**, press **Run workflow**. When it finishes, download the
-   `HintCoach-apk` artifact. It holds `HintCoach.apk` and its sha256.
+   Close PowerShell and open it again. Check it worked with `keytool -help`.
+2. Think of a long password and save it in a password manager. You will use the same password in two places.
+3. Go to a folder you will remember, for example `cd $HOME\Documents`, and run:
+
+   ```
+   keytool -genkeypair -v -keystore hintcoach-release.jks -alias hintcoach -keyalg RSA -keysize 2048 -validity 10000 -storetype PKCS12 -dname "CN=FunHouse Digital, O=FunHouse Digital, C=ZA"
+   ```
+
+   It asks for the password twice. That one password protects both the file and the key (this is how the PKCS12 format works).
+4. **Back up `hintcoach-release.jks` in two places** (for example a USB stick kept at the school and a private cloud folder).
+   Never put it in the repo. `.gitignore` already blocks `*.jks`.
+5. Copy the key as text into the clipboard (nothing is shown on screen):
+
+   ```
+   [Convert]::ToBase64String([IO.File]::ReadAllBytes("hintcoach-release.jks")) | Set-Clipboard
+   ```
+
+   On Mac or Linux: `base64 -w0 hintcoach-release.jks`.
+6. Write down the key's fingerprint so you can check an APK later:
+
+   ```
+   keytool -list -v -keystore hintcoach-release.jks -alias hintcoach
+   ```
+
+### Step 2: give GitHub the key (four secrets)
+
+Open [Settings > Secrets and variables > Actions](https://github.com/FunHouseDigital/funhouse-hint-coach/settings/secrets/actions)
+and press **New repository secret** four times:
+
+| Name | Value |
+|---|---|
+| `ANDROID_KEYSTORE_BASE64` | paste from the clipboard (step 5) |
+| `ANDROID_KEYSTORE_PASSWORD` | your password |
+| `ANDROID_KEY_ALIAS` | `hintcoach` |
+| `ANDROID_KEY_PASSWORD` | the same password again |
+
+Only people with write access to the repo can run workflows that use these secrets, so keep the list of collaborators short.
+
+### Step 3: build the signed APK
+
+1. Open the [Android APK workflow](https://github.com/FunHouseDigital/funhouse-hint-coach/actions/workflows/android.yml), press **Run workflow**, then **Run workflow** again.
+2. When the run turns green, open it and download **HintCoach-apk** under Artifacts.
+3. A signed build contains `HintCoach.apk`. A file named `HintCoach-TEST-debug-key.apk` means the secrets were not found, so check the four names above.
 
 With no secrets the workflow still runs, but names the file `HintCoach-TEST-debug-key.apk`. Do not give that one to learners.
 
