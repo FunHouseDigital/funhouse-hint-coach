@@ -37,10 +37,11 @@ Third-party parts
    Files:       fonts/nunito-latin-wght-normal.woff2, fonts/nunito-latin-ext-wght-normal.woff2 (unmodified)
    Licence:     SIL Open Font License 1.1. Full text: licenses/Nunito-OFL.txt
 
-6. Thuso the mascot (img/thuso/*.svg)
+6. Thuso the mascot (img/thuso/*.svg, icon.svg, icon-*.png, android launcher icons)
    Source:      https://funhousedigital.com/images/thuso/ (FunHouse Digital's own artwork, unmodified)
-   Licence:     To be confirmed by FunHouse Digital. The MIT licence of the code does not by itself
-                cover the mascot artwork; the owner decides whether it is CC BY, all rights reserved, or other.
+   Licence:     Copyright FunHouse Digital. All rights reserved. NOT covered by the MIT licence of the code or the
+                CC BY 4.0 licence of the packs. This app may be run and shared with the artwork as it is. Any other
+                use needs FunHouse Digital's permission. Anyone making their own version should replace the pictures.
 
 7. Spoken hints (audio/*.mp3, only when generated with scripts/make-audio.js)
    Source:      Amazon Polly, voice Ayanda (South African English), generated from the pack texts.

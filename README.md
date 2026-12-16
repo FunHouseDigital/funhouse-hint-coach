@@ -280,29 +280,19 @@ npm test
 - Exercise and hint packs (`packs/*.json`) and the translation sheets in `docs/` (they reproduce the hint texts): CC BY 4.0, see `LICENSE-packs`. (It sits at the root because `test.js` reads every file in `packs/` as JSON.)
 - wllama: MIT, see `vendor/wllama/LICENCE`. wllama-compat: MIT, see `vendor/wllama-compat/LICENCE` (a copy of the wllama notice, because the compat package ships no licence file; see `vendor/README.md`).
 - Model: Apache 2.0. The licence file from the pinned Qwen repo revision is `licenses/Qwen2.5-0.5B-Instruct-LICENSE.txt`. The model file is not in this repo and is used unmodified.
+- Fonts (Fredoka, Nunito): SIL Open Font License 1.1, see `licenses/Fredoka-OFL.txt` and `licenses/Nunito-OFL.txt`.
+- Spoken hints (`audio/`): made with Amazon Polly (voice Ayanda). AWS places no restriction on reusing the generated speech. The audio carries the same licence as the hint texts it reads (CC BY 4.0).
+- **Thuso the mascot (`img/thuso/`, the app icons and `android/` launcher icons): copyright FunHouse Digital, all rights reserved.** It is not covered by the MIT or CC BY licences above. You may run and share this app with the artwork as it is. For any other use, ask FunHouse Digital first. Replace the pictures to make your own version.
 - `NOTICE` lists every third-party part, with source, version, sha256 and licence.
 - In the USB pack, `NOTICE` and the Qwen licence are in `app/` (as `app/NOTICE` and `app/licenses/`) and again next to the model in `app/models/`.
 
-## Sharing this repo
+## Open source and contributing
 
-The repo is private.
+This repository is public. Anyone can read, copy and improve it under the licences above.
 
-**Add a person** (they get an email invite):
+- **Use it.** Open the [live copy](https://funhousedigital.com/hint-coach/), or follow "How to run it offline" and "Android phones" in this README.
+- **Report a problem or suggest an exercise.** [Open an issue](https://github.com/FunHouseDigital/funhouse-hint-coach/issues/new). Teachers and Sesotho speakers are especially welcome: the hints are drafts and the Sesotho fields are empty.
+- **Change something.** Fork the repo, make a branch, run `npm test`, and open a pull request. `tests/pinned-hashes.js` pins the exercise packs and `engine.js` on purpose; update it in the same pull request when you change a pack, and say why.
+- **Never put learner data in an issue or pull request.** Learner codes only (L1, L2). No names, ages or photos.
+- **Maintainers:** to give someone write access, add them under Settings > Collaborators.
 
-- On GitHub: Settings > Collaborators > Add people, then type their email or GitHub username.
-- With gh (needs their GitHub username):
-
-  ```
-  gh api -X PUT repos/FunHouseDigital/funhouse-hint-coach/collaborators/USERNAME -f permission=pull
-  ```
-
-  Use `permission=push` if they should be able to change code.
-
-**Make it public** (anyone can see it, this is hard to take back):
-
-- On GitHub: Settings > General > Danger zone > Change visibility > Public.
-- With gh:
-
-  ```
-  gh repo edit FunHouseDigital/funhouse-hint-coach --visibility public --accept-visibility-change-consequences
-  ```
