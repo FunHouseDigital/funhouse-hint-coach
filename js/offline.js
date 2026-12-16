@@ -1,23 +1,28 @@
 // Registers the service worker and fills the caches once, with progress.
 // The model goes straight from the network into the Cache API as a stream, so it is never held in memory.
-import { MODEL } from './config.js';
+import { MODEL, canRunModel } from './config.js';
 
 // Must match the names in sw.js. Bump the shell version on every release so updates arrive.
-const SHELL = 'hint-coach-shell-v6';
+const SHELL = 'hint-coach-shell-v7';
 const MODEL_CACHE = 'hint-coach-model-' + MODEL.sha256.slice(0, 8);
 const base = new URL('../', import.meta.url);
-export const SHELL_FILES = [
-  './', 'index.html', 'manifest.webmanifest', 'icon.svg', 'css/app.css', 'engine.js',
+const CORE_FILES = [
+  './', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'css/app.css', 'engine.js',
   'js/app.js', 'js/coach.js', 'js/config.js', 'js/model.js', 'js/offline.js', 'js/speech.js',
   'fonts/fredoka-latin-wght-normal.woff2', 'fonts/fredoka-latin-ext-wght-normal.woff2',
   'fonts/nunito-latin-wght-normal.woff2', 'fonts/nunito-latin-ext-wght-normal.woff2',
   'img/thuso/thuso-wave.svg', 'img/thuso/thuso-point.svg', 'img/thuso/thuso-think.svg', 'img/thuso/thuso-cheer.svg',
   'img/thuso/thuso-wave-dark.svg', 'img/thuso/thuso-cheer-dark.svg',
-  'vendor/wllama/index.js', 'vendor/wllama/wllama.wasm',
-  'vendor/wllama-compat/wllama.js', 'vendor/wllama-compat/wllama.wasm',
   'packs/t1-l1.json', 'packs/t2-l1.json', 'packs/t3-l1.json', 'packs/g910-t1-l1.json',
   'eval/', 'eval/index.html', 'eval/eval.js', 'eval/counts.js', 'eval/cases.json',
 ];
+// The model runtime (about 29 MB). Only laptops that can run the helper model save it for offline use.
+const RUNTIME_FILES = [
+  'vendor/wllama/index.js', 'vendor/wllama/wllama.wasm',
+  'vendor/wllama-compat/wllama.js', 'vendor/wllama-compat/wllama.wasm',
+];
+export const SHELL_FILES = [...CORE_FILES, ...RUNTIME_FILES]; // everything: used by the USB pack builder
+
 
 async function putStream(cache, url, onBytes) {
   const res = await fetch(url, { cache: 'no-store' });
@@ -98,11 +103,12 @@ export async function registerOffline(msgEl) {
     // Remove shell caches from older versions (an old page may have refilled one during the update).
     for (const k of await caches.keys()) if (k.startsWith('hint-coach-shell-') && k !== SHELL) await caches.delete(k);
     const shell = await caches.open(SHELL);
-    for (const f of SHELL_FILES) {
+    for (const f of canRunModel() ? SHELL_FILES : CORE_FILES) {
       const u = new URL(f, base).href;
       if (!(await shell.match(u))) await putStream(shell, u, () => {});
     }
     await cacheAudio(shell);
+    if (!canRunModel()) { say('Ready offline. (This device uses the quick sentence check, so it does not download the helper model.)'); return; }
     let last = 0;
     await ensureModelCached((got) => {
       if (performance.now() - last > 500) { last = performance.now(); say(`Saving for offline: helper model ${Math.round((got / MODEL.bytes) * 100)}%`); }

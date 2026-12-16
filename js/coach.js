@@ -25,6 +25,10 @@ export async function diagnose(pack, ex, attempt, classify) {
     const r = evaluate(ex, attempt);
     return { ...r, checkedBy: 'code' };
   }
+  if (!classify) { // no helper model on this device (phones): keyword check only
+    const r = evaluate(ex, attempt);
+    return { ...r, checkedBy: 'baseline' };
+  }
   const prompt = classifyPrompt(pack, ex, attempt);
   const { text, ms } = await classify(prompt);
   const choice = parseChoice(straightApostrophes(text), ex);

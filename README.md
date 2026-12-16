@@ -29,6 +29,23 @@ It runs in the browser on the laptop itself. It needs no internet after the firs
 - **Listen.** Every question and hint has a Listen button. It plays a clip from `audio/` when one exists, otherwise the laptop's or phone's own voice (it prefers South African English), otherwise it says no voice is installed.
 - **Making the voice clips.** On a PC with the AWS CLI set up: `node scripts/make-audio.js --dry` shows what would be spoken, then `node scripts/make-audio.js` makes the clips with Amazon Polly (voice Ayanda, South African English, neural). It skips clips that already exist. Commit the new `audio/` folder; the USB pack and the offline cache pick it up. Amazon Polly has no Sesotho voice, so Sesotho needs recordings from a Sesotho speaker (add them to `audio/index.json` under `st`).
 
+## Android phones
+
+The app is an installable web app (PWA). On an Android phone:
+
+1. Open the app address in Chrome while online (a web server, or the school's hosted copy).
+2. Press **Install on this phone** on the first screen, or use Chrome's menu and choose **Install app** / **Add to Home screen**. The Thuso icon appears on the home screen.
+3. Wait for the help panel to say **Ready offline.** After that it opens and works with no data or Wi-Fi.
+
+What is different on phones and tablets (and any device with under 4 GB of memory):
+
+- **No helper model.** The 491 MB model is never downloaded and its 29 MB runtime is not saved. The two sentence exercises use the keyword check (`engine.js`) and the CSV records `baseline` in the checked_by column. Route, sort and predict are checked by code exactly as on a laptop. This rule is `canRunModel()` in `js/config.js`.
+- **Small download.** About 2 MB of app files, fonts and Thuso pictures (more once the `audio/` clips are added).
+- **Small screens.** The layout is checked at 320, 360 and 412 px wide for all 12 exercises. Get hint stays at the bottom of the screen under the thumb.
+- **Voice.** Listen uses a clip from `audio/` if there is one, otherwise the phone's own text-to-speech voice.
+
+Not done yet: an installable `.apk` file that can be shared by Bluetooth, WhatsApp or SHAREit with no internet at all. That needs the Android build tools and a signing key owned by FunHouse Digital. The usual route is a Trusted Web Activity built from the hosted address (for example with PWABuilder or Bubblewrap).
+
 ## Privacy design
 
 - Nothing leaves the device. The app makes no network calls except fetching its own files from the same place it was opened from. No analytics, no external fonts, no CDNs.
@@ -47,7 +64,7 @@ It runs in the browser on the laptop itself. It needs no internet after the firs
 | Hint progress (level, diagnosis per exercise) | page memory (`ladder` in `js/app.js`) | gone | gone |
 | Language choice, learner code typed | page memory | gone (back to English) | gone |
 | /eval results | page memory (`report` in `eval/eval.js`) | gone | gone |
-| App files, packs, eval cases, model | Cache API (`hint-coach-shell-v6`, `hint-coach-model-74a4da8c`) | kept | kept |
+| App files, packs, eval cases, model | Cache API (`hint-coach-shell-v7`, `hint-coach-model-74a4da8c`) | kept | kept |
 | Service worker | browser service worker registration | kept | kept |
 | Exported CSV, JSON or counts .txt | the Downloads folder (only when someone presses a download button) | kept | kept |
 

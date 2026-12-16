@@ -99,7 +99,7 @@ body:has(#welcome:not([hidden])) .tools { display: none; }
 .welcome .promise { font-family: var(--display); font-size: 1.8rem; font-weight: 600; margin: 0 0 .6rem; color: var(--brand); line-height: 1.15; }
 .welcome p { margin: .3rem 0; color: var(--ink-soft); }
 .welcome .promise + p { color: var(--ink); }
-.welcome[hidden], main[hidden] { display: none; }
+.welcome .install { margin-top: .8rem; }
 
 /* ---- layout ---- */
 main { display: grid; grid-template-columns: 1fr; gap: 1rem; padding: .9rem 1rem 6.5rem; max-width: 74rem; margin: 0 auto; }
@@ -222,12 +222,14 @@ textarea.sent { width: 100%; min-height: 7rem; font: inherit; font-size: 1.15rem
   .top select { flex: 1 1 100%; min-width: 0; max-width: none; }
   .top .tools button { min-height: 46px; padding: .2rem .8rem; }
   .hintbox { scroll-margin-bottom: 6rem; }
+  .mat .name { font-size: .88rem; gap: .3rem; padding: .2rem .55rem; }
   .coachrow { flex-direction: column; align-items: flex-start; gap: .2rem; }
   .coach { width: 76px; }
   .hintbox { width: 100%; }
   .hintbox::after { left: 30px; bottom: auto; top: -17px; border: 11px solid transparent; border-bottom-color: var(--gold); border-top: 0; }
   .promptrow { flex-direction: column; gap: .5rem; }
 }
+@media (max-width: 359px) { .mats { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 900px) {
   html { font-size: 20px; }
   main { grid-template-columns: minmax(0, 1.5fr) minmax(19rem, 1fr); padding-bottom: 1.5rem; align-items: start; }

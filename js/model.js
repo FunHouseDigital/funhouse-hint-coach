@@ -1,6 +1,5 @@
 // Loads the small model on first use and answers one classification prompt at a time.
 // CPU only: n_gpu_layers 0, so wllama never starts WebGPU. wllama runs inference in a Web Worker.
-import { Wllama } from '../vendor/wllama/index.js';
 import { MODEL, GEN, N_CTX } from './config.js';
 import { cachedModelBlob } from './offline.js';
 
@@ -35,6 +34,8 @@ export function ensureModel(onProgress) {
   if (info.loaded) return Promise.resolve();
   if (loading) return loading;
   loading = (async () => {
+    // Loaded only when a sentence exercise first needs the model, so phones never fetch this file.
+    const { Wllama } = await import('../vendor/wllama/index.js');
     const w = new Wllama({ default: new URL('../vendor/wllama/wllama.wasm', import.meta.url).href }, { suppressNativeLog: true });
     // Older browsers without JSPI or Memory64 get the compat build, served locally (never the CDN default).
     w.setCompat({

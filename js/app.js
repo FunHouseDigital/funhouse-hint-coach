@@ -1,6 +1,6 @@
 import { loadPacks, allExercises, diagnose, stepLadder, newLadder, hintFor, doneMessage, sesothoFellBack, Session } from './coach.js';
 import { parseRoute, simulate } from '../engine.js';
-import { SIDES } from './config.js';
+import { SIDES, canRunModel } from './config.js';
 import { classify, ensureModel } from './model.js';
 import { registerOffline } from './offline.js';
 import { speak, stopSpeaking } from './speech.js';
@@ -77,6 +77,11 @@ async function init() {
   });
   $('langEn').addEventListener('click', () => setLang('en'));
   $('langSt').addEventListener('click', () => setLang('st'));
+  // Android and desktop Chrome offer "install" through this event. The button shows only when the browser allows it.
+  let installEvt = null;
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; $('installBtn').hidden = false; });
+  addEventListener('appinstalled', () => { installEvt = null; $('installBtn').hidden = true; });
+  $('installBtn').addEventListener('click', async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; $('installBtn').hidden = true; });
   $('hintBtn').addEventListener('click', () => requestHint(false));
   $('listenPrompt').append(speakerIcon(), 'Listen');
   $('listenPrompt').addEventListener('click', () => readAloud($('listenPrompt'), cur.ex.prompt, 'en'));
@@ -354,6 +359,7 @@ function setButtons(off) {
 
 async function runDiagnose(value) {
   if (cur.ex.type !== 'sentence') return diagnose(cur.pack, cur.ex, value, classify);
+  if (!canRunModel()) return diagnose(cur.pack, cur.ex, value, null); // phones: keyword check, no model
   // Sentence: first use loads the model, with progress. Thinking timer while the model answers.
   const box = $('status');
   let timer;
