@@ -68,6 +68,29 @@ export async function cachedModelBlob(onGot) {
   return blob;
 }
 
+// Is the helper model really on this server (or already saved)? A hosted copy of the app, for example on GitHub Pages,
+// has no 491 MB model. Then sentence answers use the keyword check instead of failing. Asks for one byte only.
+let modelPresentP = null;
+export function modelPresent() {
+  if (!modelPresentP) {
+    modelPresentP = (async () => {
+      const mu = new URL(MODEL.path, base).href;
+      try {
+        if (await (await caches.open(MODEL_CACHE)).match(mu)) return true;
+      } catch { /* no Cache API: ask the server */ }
+      try {
+        const ctrl = new AbortController();
+        const r = await fetch(mu, { headers: { Range: 'bytes=0-0' }, cache: 'no-store', signal: ctrl.signal });
+        const range = /\/(\d+)\s*$/.exec(r.headers.get('content-range') || '');
+        const total = range ? Number(range[1]) : Number(r.headers.get('content-length'));
+        ctrl.abort(); // never download the body
+        return r.ok && total === MODEL.bytes;
+      } catch { return false; }
+    })();
+  }
+  return modelPresentP;
+}
+
 // Spoken hints are optional. If audio/index.json exists (see scripts/make-audio.js), save every clip it lists.
 // No index means no audio yet, which is fine. A clip that fails to download is an error: it is reported
 // and retried on the next load, so "Ready offline" is never shown with only some of the clips saved.
@@ -111,6 +134,7 @@ export async function registerOffline(msgEl) {
     }
     await cacheAudio(shell);
     if (!canRunModel()) { say('Ready offline. (This device uses the quick sentence check, so it does not download the helper model.)'); return; }
+    if (!(await modelPresent())) { say('Ready offline. (This server has no helper model, so sentence answers use the quick keyword check.)'); return; }
     let last = 0;
     await ensureModelCached((got) => {
       if (performance.now() - last > 500) { last = performance.now(); say(`Saving for offline: helper model ${Math.round((got / MODEL.bytes) * 100)}%`); }

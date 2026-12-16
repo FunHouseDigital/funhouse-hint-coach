@@ -1,0 +1,45 @@
+name: Classroom feedback
+description: A teacher or facilitator tells us what happened when learners used it.
+labels: ["classroom feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is the most valuable kind of feedback. Please describe what you saw. Do not include names or photos of children.
+  - type: input
+    id: grade
+    attributes:
+      label: Grade or age group
+      description: For example "Grade 4" or "ages 9 to 10".
+    validations:
+      required: true
+  - type: input
+    id: exercise
+    attributes:
+      label: Which exercise (title)?
+    validations:
+      required: true
+  - type: dropdown
+    id: hint
+    attributes:
+      label: What about the hint?
+      options:
+        - It helped learners get unstuck
+        - Learners did not understand it
+        - It was wrong or misleading
+        - It was too easy or gave the answer away
+        - Learners did not use the hint button
+        - Not about a hint
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you see?
+      description: What did the learners try, where did they get stuck, what did they say or do?
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: What would have helped them more?

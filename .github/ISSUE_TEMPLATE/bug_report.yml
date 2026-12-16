@@ -1,0 +1,46 @@
+name: Bug report
+description: Something does not work, looks wrong, or is too slow on a real device.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for testing. Please do not include a child's name, photo, school or a real export of notes. Learner codes like L1 are fine.
+  - type: dropdown
+    id: how
+    attributes:
+      label: How are you running Hint Coach?
+      options:
+        - Android app (the .apk file)
+        - Installed from the browser on an Android phone
+        - Windows laptop with Start Hint Coach.cmd (USB pack)
+        - Opened from a web address in a browser
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      description: For example "Samsung A13, Android 13, Chrome" or "Windows 10 laptop with 4 GB RAM, Edge".
+    validations:
+      required: true
+  - type: dropdown
+    id: exercise
+    attributes:
+      label: Which kind of exercise?
+      options: [Route, Sort, Predict, Sentence, Not an exercise (menu, export, install, sound)]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do, and what happened?
+      description: Short steps help most. Say what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: A screenshot is welcome (with no learner details). Was it offline at the time? Was the message "Ready offline" shown?

@@ -2,7 +2,7 @@ import { loadPacks, allExercises, diagnose, stepLadder, newLadder, hintFor, done
 import { parseRoute, simulate } from '../engine.js';
 import { SIDES, canRunModel, IN_APK } from './config.js';
 import { classify, ensureModel } from './model.js';
-import { registerOffline } from './offline.js';
+import { registerOffline, modelPresent } from './offline.js';
 import { speak, stopSpeaking } from './speech.js';
 
 const $ = (id) => document.getElementById(id);
@@ -360,7 +360,7 @@ function setButtons(off) {
 
 async function runDiagnose(value) {
   if (cur.ex.type !== 'sentence') return diagnose(cur.pack, cur.ex, value, classify);
-  if (!canRunModel()) return diagnose(cur.pack, cur.ex, value, null); // phones: keyword check, no model
+  if (!canRunModel() || !(await modelPresent())) return diagnose(cur.pack, cur.ex, value, null); // phones, or a server with no model: keyword check
   // Sentence: first use loads the model, with progress. Thinking timer while the model answers.
   const box = $('status');
   let timer;

@@ -1,0 +1,45 @@
+name: Exercise idea
+description: Suggest a new exercise or a better hint.
+labels: ["exercise"]
+body:
+  - type: input
+    id: concept
+    attributes:
+      label: What should the learner understand?
+      description: For example "a turn does not move the robot" or "storage is not output".
+    validations:
+      required: true
+  - type: input
+    id: grade
+    attributes:
+      label: Grade or age group
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of exercise
+      options: [Route (robot on a grid), Sort (cards onto mats), Predict (find x and y), Sentence (write one sentence), Something new]
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: The question, in words a child can read
+      description: Short sentences. Use local names and places where you can.
+    validations:
+      required: true
+  - type: textarea
+    id: mistakes
+    attributes:
+      label: Common mistakes, and three hints for each
+      description: Hint 1 is a nudge, hint 2 is more help, hint 3 nearly shows the way. After that the child asks the facilitator.
+    validations:
+      required: true
+  - type: checkboxes
+    id: licence
+    attributes:
+      label: Licence
+      options:
+        - label: I agree that my text can be shared under CC BY 4.0, like the other exercise packs.
+          required: true

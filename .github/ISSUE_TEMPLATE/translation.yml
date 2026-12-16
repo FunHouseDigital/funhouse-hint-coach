@@ -1,0 +1,34 @@
+name: Translation
+description: Offer to write hints in Sesotho or another language.
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You do not need to know how to code. We will send you a sheet to fill in. Hints are read aloud and shown to children, so clear and natural wording matters most.
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      description: For example "Sesotho (South Africa)" or "Sesotho (Lesotho)".
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: You are
+      options: [A first-language speaker, A teacher who teaches in this language, A professional translator, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: about
+    attributes:
+      label: Anything we should know
+      description: The region, the dialect, how much time you have, whether you can record your voice for the spoken hints.
+  - type: checkboxes
+    id: licence
+    attributes:
+      label: Licence
+      options:
+        - label: I agree that my translation can be shared under CC BY 4.0, like the other exercise packs.
+          required: true

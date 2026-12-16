@@ -290,9 +290,13 @@ npm test
 
 This repository is public. Anyone can read, copy and improve it under the licences above.
 
+- **Start here:** [CONTRIBUTING.md](CONTRIBUTING.md) (how to help, the rules for the code, and how the pinned test works), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md).
 - **Use it.** Open the [live copy](https://funhousedigital.com/hint-coach/), or follow "How to run it offline" and "Android phones" in this README.
-- **Report a problem or suggest an exercise.** [Open an issue](https://github.com/FunHouseDigital/funhouse-hint-coach/issues/new). Teachers and Sesotho speakers are especially welcome: the hints are drafts and the Sesotho fields are empty.
-- **Change something.** Fork the repo, make a branch, run `npm test`, and open a pull request. `tests/pinned-hashes.js` pins the exercise packs and `engine.js` on purpose; update it in the same pull request when you change a pack, and say why.
+- **Report a problem or suggest an exercise.** [Open an issue](https://github.com/FunHouseDigital/funhouse-hint-coach/issues/new/choose). There are forms for bugs, classroom feedback from teachers, exercise ideas and translations. Teachers and Sesotho speakers are especially welcome: the hints are drafts and the Sesotho fields are empty.
+- **Change something.** Fork the repo, make a branch, run `npm test`, and open a pull request.
 - **Never put learner data in an issue or pull request.** Learner codes only (L1, L2). No names, ages or photos.
 - **Maintainers:** to give someone write access, add them under Settings > Collaborators.
 
+### Host it on a website
+
+`node scripts/make-web-pack.js` builds `dist/web/` (about 38 MB): the app as plain files for any web host. It has no 491 MB model, so sentence answers there use the keyword check, and everything else works the same. To publish it with GitHub Pages, set Settings > Pages > Source to **GitHub Actions** once, then run the **Publish web app** workflow. To host the model as well, copy it into `dist/web/models/` (after `node scripts/fetch-model.js`).

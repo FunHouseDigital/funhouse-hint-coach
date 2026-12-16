@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security or child-safety concern (private)
+    url: https://github.com/FunHouseDigital/funhouse-hint-coach/blob/feat/build/SECURITY.md
+    about: Do not post these in public. Read how to report them privately.
+  - name: About FunHouse Digital
+    url: https://funhousedigital.com/
+    about: Who we are and how to partner with us.
