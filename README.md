@@ -290,6 +290,7 @@ npm test
 
 This repository is public. Anyone can read, copy and improve it under the licences above.
 
+- **Roadmap:** [docs/ROADMAP.md](docs/ROADMAP.md) lists what is done, what is next, and what needs a person.
 - **Start here:** [CONTRIBUTING.md](CONTRIBUTING.md) (how to help, the rules for the code, and how the pinned test works), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md).
 - **Use it.** Open the [live copy](https://funhousedigital.com/hint-coach/), or follow "How to run it offline" and "Android phones" in this README.
 - **Report a problem or suggest an exercise.** [Open an issue](https://github.com/FunHouseDigital/funhouse-hint-coach/issues/new/choose). There are forms for bugs, classroom feedback from teachers, exercise ideas and translations. Teachers and Sesotho speakers are especially welcome: the hints are drafts and the Sesotho fields are empty.
