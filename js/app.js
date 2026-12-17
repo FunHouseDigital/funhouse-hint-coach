@@ -110,7 +110,7 @@ function setLang(l) {
 }
 
 function openExercise(i) {
-  cur = list[i];
+  cur = list[i]; session.startExercise();
   stopSpeaking(); setCoach('wave');
   ladder = newLadder(); shown = new Map(); lastHint = null; cache = null;
   $('exTitle').textContent = cur.ex.title;

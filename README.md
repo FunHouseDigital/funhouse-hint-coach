@@ -53,7 +53,7 @@ What is different on phones and tablets (and any device with under 4 GB of memor
 - Session notes live in memory only. They are gone when the tab closes. There is no localStorage or IndexedDB for learner records.
 - The facilitator can clear notes any time. **Clear this learner's record** removes every note for the current learner code (it asks "Clear all notes for L3? This cannot be undone."). **Clear all records** removes the notes for every learner. Cleared notes are not in any later CSV export.
 - The first screen says one thing: "Your answers stay on this laptop."
-- **Export session notes** builds a CSV on the laptop (no network) with: learner code, exercise id, event (hint, done, ask_facilitator), hint level, diagnosis, helpful / not helpful, and how it was checked (code, model or baseline fallback). No free text from the learner goes into the CSV.
+- **Export session notes** builds a CSV on the laptop (no network) with: learner code, exercise id, event (hint, done, ask_facilitator), hint level, diagnosis, helpful / not helpful, how it was checked (code, model or baseline fallback), a timestamp (ISO 8601, UTC, for example 2026-03-02T08:00:42.400Z) and the seconds spent on the exercise (from opening it to that hint or answer). The timestamp and seconds are the only new data, and they are not linked to a name. No free text from the learner goes into the CSV.
 - The offline cache (service worker) holds only app files, packs, eval cases and the model. These are not learner data, and the clear buttons do not touch them.
 
 ### What is kept after the tab closes
@@ -64,7 +64,7 @@ What is different on phones and tablets (and any device with under 4 GB of memor
 | Hint progress (level, diagnosis per exercise) | page memory (`ladder` in `js/app.js`) | gone | gone |
 | Language choice, learner code typed | page memory | gone (back to English) | gone |
 | /eval results | page memory (`report` in `eval/eval.js`) | gone | gone |
-| App files, packs, eval cases, model | Cache API (`hint-coach-shell-v9`, `hint-coach-model-74a4da8c`) | kept | kept |
+| App files, packs, eval cases, model | Cache API (`hint-coach-shell-v10`, `hint-coach-model-74a4da8c`) | kept | kept |
 | Service worker | browser service worker registration | kept | kept |
 | Exported CSV, JSON or counts .txt | the Downloads folder (only when someone presses a download button) | kept | kept |
 

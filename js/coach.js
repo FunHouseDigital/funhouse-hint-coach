@@ -82,17 +82,23 @@ export function normaliseCode(s) {
 }
 
 export class Session {
-  constructor() { this.learner = null; this.rows = []; }
+  constructor(now = () => Date.now()) { this.learner = null; this.rows = []; this.now = now; this.openedAt = now(); }
+  // Call when an exercise is opened. seconds_on_exercise counts from here to the hint or answer event.
+  startExercise() { this.openedAt = this.now(); }
   setLearner(code) { const c = normaliseCode(code); if (!c) return false; this.learner = c; return true; }
-  add(row) { const r = { learner: this.learner, ...row }; this.rows.push(r); return r; }
+  add(row) {
+    const t = this.now();
+    const r = { learner: this.learner, ...row, at: new Date(t).toISOString(), seconds: Math.max(0, Math.round((t - this.openedAt) / 1000)) };
+    this.rows.push(r); return r;
+  }
   // Both return how many rows were removed. Rows live in memory only, so removal is final.
   clearLearner(code) { const n = this.rows.length; this.rows = this.rows.filter((r) => r.learner !== code); return n - this.rows.length; }
   clearAll() { const n = this.rows.length; this.rows = []; return n; }
   toCsv() {
-    const head = ['learner_code', 'exercise_id', 'event', 'hint_level', 'diagnosis', 'rating', 'checked_by'];
+    const head = ['learner_code', 'exercise_id', 'event', 'hint_level', 'diagnosis', 'rating', 'checked_by', 'timestamp', 'seconds_on_exercise'];
     const lines = [head.join(',')];
     for (const r of this.rows) {
-      lines.push([r.learner, r.exercise, r.event, r.level ?? '', r.diagnosis ?? '', r.rating ?? '', r.checkedBy ?? ''].map(csvCell).join(','));
+      lines.push([r.learner, r.exercise, r.event, r.level ?? '', r.diagnosis ?? '', r.rating ?? '', r.checkedBy ?? '', r.at, r.seconds].map(csvCell).join(','));
     }
     return lines.join('\r\n') + '\r\n';
   }

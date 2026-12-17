@@ -50,17 +50,25 @@ eq(['L1', 'l12', ' L3 '].map(normaliseCode), ['L1', 'L12', 'L3'], 'codes ok');
 eq(['', 'Thabo', 'L', '1', 'L1a', 'LL1', 'L-1'].map(normaliseCode).every((c) => c === null), true, 'bad codes rejected');
 
 // CSV
-const s = new Session();
+let clock = Date.parse('2026-03-02T08:00:00Z');
+const s = new Session(() => clock);
 eq(s.setLearner('Sipho'), false, 'name refused');
 s.setLearner('L4');
+s.startExercise();
+clock += 42400; // 42.4 s later
 const row = s.add({ exercise: 't3-e1', event: 'hint', level: 1, diagnosis: 'wrong_then', checkedBy: 'model' });
 row.rating = 'helpful';
 const csv = s.toCsv().split('\r\n');
-eq(csv[0], 'learner_code,exercise_id,event,hint_level,diagnosis,rating,checked_by', 'csv header');
-eq(csv[1], 'L4,t3-e1,hint,1,wrong_then,helpful,model', 'csv row');
+eq(csv[0], 'learner_code,exercise_id,event,hint_level,diagnosis,rating,checked_by,timestamp,seconds_on_exercise', 'csv header');
+eq(csv[1], 'L4,t3-e1,hint,1,wrong_then,helpful,model,2026-03-02T08:00:42.400Z,42', 'csv row has ISO timestamp and seconds');
+clock += 20000;
+const row2 = s.add({ exercise: 't3-e1', event: 'done', checkedBy: 'model' });
+eq([row2.at, row2.seconds], ['2026-03-02T08:01:02.400Z', 62], 'done row: ISO timestamp, seconds from exercise open');
+const s2 = new Session(() => clock);
+s2.setLearner('L9'); clock += 5000; s2.startExercise(); clock += 3000;
+eq(s2.add({ exercise: 't1-e1', event: 'done', checkedBy: 'code' }).seconds, 3, 'timer restarts when an exercise opens');
 
 // clearing records
-s.add({ exercise: 't1-e1', event: 'done', checkedBy: 'code' });
 s.setLearner('L5');
 s.add({ exercise: 't1-e1', event: 'hint', level: 1, diagnosis: 'turn_moves', checkedBy: 'code' });
 eq(s.clearLearner('L4'), 2, 'cleared 2 rows for L4');
