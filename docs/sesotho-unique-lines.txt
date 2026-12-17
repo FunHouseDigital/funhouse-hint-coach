@@ -2,7 +2,7 @@
 
 What this is: every different English line the Hint Coach app can show. Lines used in the most places come first.
 Please write the Sesotho on the line that starts with "Sesotho:". It is used in every place listed under it.
-Start at the top, because the first 21 lines matter most and fill almost half the app. The rest is a bonus if you have time.
+Start at the top, because the first 33 lines matter most and fill almost half the app. The rest is a bonus if you have time.
 
 Rules:
 - Do not change the lines in square brackets, like [U12] or [t1-l1.json | lr_swapped | 2]. They tell us where your text goes.
@@ -106,422 +106,506 @@ Used in 2 places:
 Sesotho: 
 
 [U13]
+English: One of your turns goes the wrong way. Your robot ends on {end}. The goal is {target}.
+Used in 2 places:
+  [t1-l1.json | turn_wrong_way | 1]
+  [t2-l1.json | turn_wrong_way | 1]
+Sesotho: 
+
+[U14]
+English: Face the same way as the robot. Turn your body for each Turn card. Does it match the path?
+Used in 2 places:
+  [t1-l1.json | turn_wrong_way | 2]
+  [t2-l1.json | turn_wrong_way | 2]
+Sesotho: 
+
+[U15]
+English: Find the Turn card that sends the robot the wrong way. Try the other Turn card there.
+Used in 2 places:
+  [t1-l1.json | turn_wrong_way | 3]
+  [t2-l1.json | turn_wrong_way | 3]
+Sesotho: 
+
+[U16]
+English: Your turn is on the wrong square. Your robot ends on {end}. The goal is {target}.
+Used in 2 places:
+  [t1-l1.json | turn_wrong_place | 1]
+  [t2-l1.json | turn_wrong_place | 1]
+Sesotho: 
+
+[U17]
+English: Count the squares the robot walks before it turns. Is that where the path bends?
+Used in 2 places:
+  [t1-l1.json | turn_wrong_place | 2]
+  [t2-l1.json | turn_wrong_place | 2]
+Sesotho: 
+
+[U18]
+English: Move your Turn card one place. Walk the route again with a finger.
+Used in 2 places:
+  [t1-l1.json | turn_wrong_place | 3]
+  [t2-l1.json | turn_wrong_place | 3]
+Sesotho: 
+
+[U19]
+English: Your robot ends on {end}. The goal is {target}. Your route needs one more Turn card.
+Used in 2 places:
+  [t1-l1.json | turn_missing | 1]
+  [t2-l1.json | turn_missing | 1]
+Sesotho: 
+
+[U20]
+English: A robot only changes direction when it gets a Turn card. Where does the path bend?
+Used in 2 places:
+  [t1-l1.json | turn_missing | 2]
+  [t2-l1.json | turn_missing | 2]
+Sesotho: 
+
+[U21]
+English: Find the square where the path bends. Put a Turn card there.
+Used in 2 places:
+  [t1-l1.json | turn_missing | 3]
+  [t2-l1.json | turn_missing | 3]
+Sesotho: 
+
+[U22]
+English: Your robot ends on {end}. The goal is {target}. One Turn card is not needed.
+Used in 2 places:
+  [t1-l1.json | turn_extra | 1]
+  [t2-l1.json | turn_extra | 1]
+Sesotho: 
+
+[U23]
+English: Say each card out loud. After each turn, which way does the robot face?
+Used in 2 places:
+  [t1-l1.json | turn_extra | 2]
+  [t2-l1.json | turn_extra | 2]
+Sesotho: 
+
+[U24]
+English: Take one Turn card away and walk the route again. Does the robot reach {target}?
+Used in 2 places:
+  [t1-l1.json | turn_extra | 3]
+  [t2-l1.json | turn_extra | 3]
+Sesotho: 
+
+[U25]
 English: Your robot walked off the grid. Walk your cards with a finger and say each one.
 Used in 2 places:
   [t1-l1.json | off_grid | 1]
   [t2-l1.json | off_grid | 1]
 Sesotho: 
 
-[U14]
+[U26]
 English: After each turn, which way is the robot facing now? Say it out loud.
 Used in 2 places:
   [t1-l1.json | off_grid | 2]
   [t2-l1.json | off_grid | 2]
 Sesotho: 
 
-[U15]
+[U27]
 English: Find the card where the robot leaves the grid. Which way was it facing just before?
 Used in 2 places:
   [t1-l1.json | off_grid | 3]
   [t2-l1.json | off_grid | 3]
 Sesotho: 
 
-[U16]
+[U28]
 English: Your robot ends on {end}. The goal is {target}.
 Used in 2 places:
   [t1-l1.json | no_match | 1]
   [t2-l1.json | no_match | 1]
 Sesotho: 
 
-[U17]
+[U29]
 English: Walk the route on the grid. Where does the path bend, and what did the robot do there?
 Used in 2 places:
   [t1-l1.json | no_match | 3]
   [t2-l1.json | no_match | 3]
 Sesotho: 
 
-[U18]
+[U30]
 English: Your robot is on the right square. Which way is it facing?
 Used in 2 places:
   [t1-l1.json | wrong_facing | 1]
   [t2-l1.json | wrong_facing | 1]
 Sesotho: 
 
-[U19]
+[U31]
 English: The goal says which way the robot must face. Check your last card.
 Used in 2 places:
   [t1-l1.json | wrong_facing | 2]
   [t2-l1.json | wrong_facing | 2]
 Sesotho: 
 
-[U20]
+[U32]
 English: Walk your route and say the way the robot faces after every card.
 Used in 2 places:
   [t1-l1.json | wrong_facing | 3]
   [t2-l1.json | wrong_facing | 3]
 Sesotho: 
 
-[U21]
+[U33]
 English: Forward three times means three new squares. Count the squares you step ON.
 Used in 2 places:
   [t2-l1.json | stopped_short | 2]
   [t2-l1.json | went_too_far | 2]
 Sesotho: 
 
----- Lines U1 to U21 above fill 53 of the 112 places. The lines below are a bonus. ----
+---- Lines U1 to U33 above fill 77 of the 136 places. The lines below are a bonus. ----
 
-[U22]
+[U34]
 English: Count the squares the robot steps ON, not the one it starts on.
 Used in 1 place:
   [t1-l1.json | stopped_short | 2]
 Sesotho: 
 
-[U23]
+[U35]
 English: Your route stops before the goal. Is there a Forward you can add?
 Used in 1 place:
   [t1-l1.json | stopped_short | 3]
 Sesotho: 
 
-[U24]
+[U36]
 English: Count the squares the robot steps ON. Where should it stop?
 Used in 1 place:
   [t1-l1.json | went_too_far | 2]
 Sesotho: 
 
-[U25]
+[U37]
 English: Your route goes one step too far. Is there a Forward you can take away?
 Used in 1 place:
   [t1-l1.json | went_too_far | 3]
 Sesotho: 
 
-[U26]
+[U38]
 English: Your robot reaches the goal. Well done. Can you do it with fewer cards?
 Used in 1 place:
   [t1-l1.json | too_long | 1]
 Sesotho: 
 
-[U27]
+[U39]
 English: Which cards could you take away and still reach {target}?
 Used in 1 place:
   [t1-l1.json | too_long | 2]
 Sesotho: 
 
-[U28]
+[U40]
 English: Where does the path bend? A route with one turn in it can be shorter.
 Used in 1 place:
   [t1-l1.json | too_long | 3]
 Sesotho: 
 
-[U29]
+[U41]
 English: Well done. Tell your partner how you know your robot ends on the right square.
 Used in 1 place:
   [t1-l1.json | done | -]
 Sesotho: 
 
-[U30]
+[U42]
 English: Your route stops before the goal. Can you change a number or add a Forward?
 Used in 1 place:
   [t2-l1.json | stopped_short | 3]
 Sesotho: 
 
-[U31]
+[U43]
 English: Your route goes one step too far. Can you change a number or take a Forward away?
 Used in 1 place:
   [t2-l1.json | went_too_far | 3]
 Sesotho: 
 
-[U32]
+[U44]
 English: Your route works. Can you say it shorter?
 Used in 1 place:
   [t2-l1.json | too_long | 1]
 Sesotho: 
 
-[U33]
+[U45]
 English: Look for Forward cards in a row. Can one card with a number do the same job?
 Used in 1 place:
   [t2-l1.json | too_long | 2]
 Sesotho: 
 
-[U34]
+[U46]
 English: A number says how many times the card before it happens. Where in your route does a card repeat?
 Used in 1 place:
   [t2-l1.json | too_long | 3]
 Sesotho: 
 
-[U35]
+[U47]
 English: Well done. Tell your partner what the number on a Forward card tells the robot to do.
 Used in 1 place:
   [t2-l1.json | done | -]
 Sesotho: 
 
-[U36]
+[U48]
 English: IF is what happens first, the signal. THEN is what we do about it.
 Used in 1 place:
   [t3-l1.json | swapped_if_then | 1]
 Sesotho: 
 
-[U37]
+[U49]
 English: Which part of your sentence is the whistle? Point to it. Is that the IF or the THEN?
 Used in 1 place:
   [t3-l1.json | swapped_if_then | 2]
 Sesotho: 
 
-[U38]
+[U50]
 English: Start again with: If the ___ , then we ___ .
 Used in 1 place:
   [t3-l1.json | swapped_if_then | 3]
 Sesotho: 
 
-[U39]
+[U51]
 English: Does your sentence have an IF part and a THEN part? Point to each.
 Used in 1 place:
   [t3-l1.json | missing_then | 1]
 Sesotho: 
 
-[U40]
+[U52]
 English: What do the players do when the whistle blows?
 Used in 1 place:
   [t3-l1.json | missing_then | 2]
 Sesotho: 
 
-[U41]
+[U53]
 English: Write it like this: If the whistle blows, then ... What do you do?
 Used in 1 place:
   [t3-l1.json | missing_then | 3]
 Sesotho: 
 
-[U42]
+[U54]
 English: Act it out. The whistle blows. What do you do?
 Used in 1 place:
   [t3-l1.json | wrong_then | 1]
 Sesotho: 
 
-[U43]
+[U55]
 English: What is the rule on the soccer field when the referee blows?
 Used in 1 place:
   [t3-l1.json | wrong_then | 2]
 Sesotho: 
 
-[U44]
+[U56]
 English: The players ... when the whistle blows. Finish that sentence.
 Used in 1 place:
   [t3-l1.json | wrong_then | 3]
 Sesotho: 
 
-[U45]
+[U57]
 English: What did you do when there was no whistle?
 Used in 1 place:
   [t3-l1.json | stops_anyway | 1]
 Sesotho: 
 
-[U46]
+[U58]
 English: If there is no whistle, does the rule tell you to stop?
 Used in 1 place:
   [t3-l1.json | stops_anyway | 2]
 Sesotho: 
 
-[U47]
+[U59]
 English: No whistle means nothing tells you to stop. What do you keep doing?
 Used in 1 place:
   [t3-l1.json | stops_anyway | 3]
 Sesotho: 
 
-[U48]
+[U60]
 English: What happens on the field when there is no whistle?
 Used in 1 place:
   [t3-l1.json | no_match | 1]
 Sesotho: 
 
-[U49]
+[U61]
 English: Walk on the spot. No whistle. What are you doing?
 Used in 1 place:
   [t3-l1.json | no_match | 2]
 Sesotho: 
 
-[U50]
+[U62]
 English: Finish it with what the players keep doing: If there is no whistle, then ...
 Used in 1 place:
   [t3-l1.json | no_match | 3]
 Sesotho: 
 
-[U51]
+[U63]
 English: Well done. Tell your partner another if-then rule from home or school.
 Used in 1 place:
   [t3-l1.json | done | -]
 Sesotho: 
 
-[U52]
+[U64]
 English: A part that keeps things for later does a different job from a part that shows things.
 Used in 1 place:
   [g910-t1-l1.json | storage_as_output | 2]
 Sesotho: 
 
-[U53]
+[U65]
 English: Look at the cards on OUTPUT. Which of them keep things instead of showing them?
 Used in 1 place:
   [g910-t1-l1.json | storage_as_output | 3]
 Sesotho: 
 
-[U54]
+[U66]
 English: Pick one card from INPUT. Does it send something in, or show something out?
 Used in 1 place:
   [g910-t1-l1.json | input_output_swapped | 2]
 Sesotho: 
 
-[U55]
+[U67]
 English: Check the cards on INPUT and OUTPUT. Swap any that are on the wrong side.
 Used in 1 place:
   [g910-t1-l1.json | input_output_swapped | 3]
 Sesotho: 
 
-[U56]
+[U68]
 English: Which part does the working between input and output?
 Used in 1 place:
   [g910-t1-l1.json | processing_unclear | 2]
 Sesotho: 
 
-[U57]
+[U69]
 English: Look at the cards left over. Which ones work on information?
 Used in 1 place:
   [g910-t1-l1.json | processing_unclear | 3]
 Sesotho: 
 
-[U58]
+[U70]
 English: Pick one card you are sure about and say its job in one sentence.
 Used in 1 place:
   [g910-t1-l1.json | mixed | 2]
 Sesotho: 
 
-[U59]
+[U71]
 English: Move one card you are unsure about and ask your partner what they think.
 Used in 1 place:
   [g910-t1-l1.json | mixed | 3]
 Sesotho: 
 
-[U60]
+[U72]
 English: You gave how far the ball moved. The question asks where it ends on the stage.
 Used in 1 place:
   [g910-t1-l1.json | distance_not_coordinate | 1]
 Sesotho: 
 
-[U61]
+[U73]
 English: Where did the ball start? Begin from that x number.
 Used in 1 place:
   [g910-t1-l1.json | distance_not_coordinate | 2]
 Sesotho: 
 
-[U62]
+[U74]
 English: Add the distance moved to the starting x. What do you get?
 Used in 1 place:
   [g910-t1-l1.json | distance_not_coordinate | 3]
 Sesotho: 
 
-[U63]
+[U75]
 English: Look at each block. Which way does the ball face for each move?
 Used in 1 place:
   [g910-t1-l1.json | counted_all_moves | 1]
 Sesotho: 
 
-[U64]
+[U76]
 English: Which blocks point the ball up or down, and which point it right?
 Used in 1 place:
   [g910-t1-l1.json | counted_all_moves | 2]
 Sesotho: 
 
-[U65]
+[U77]
 English: Only the moves to the right change x. Count just those.
 Used in 1 place:
   [g910-t1-l1.json | counted_all_moves | 3]
 Sesotho: 
 
-[U66]
+[U78]
 English: Check the y number again. Go through every block in order.
 Used in 1 place:
   [g910-t1-l1.json | forgot_down | 1]
 Sesotho: 
 
-[U67]
+[U79]
 English: What does the Down block do to y?
 Used in 1 place:
   [g910-t1-l1.json | forgot_down | 2]
 Sesotho: 
 
-[U68]
+[U80]
 English: Up 15 and Down 15. Where does y end?
 Used in 1 place:
   [g910-t1-l1.json | forgot_down | 3]
 Sesotho: 
 
-[U69]
+[U81]
 English: Walk the blocks one by one and write x and y after each.
 Used in 1 place:
   [g910-t1-l1.json | no_match_predict | 1]
 Sesotho: 
 
-[U70]
+[U82]
 English: Use the planning strip. Write the position after every move.
 Used in 1 place:
   [g910-t1-l1.json | no_match_predict | 2]
 Sesotho: 
 
-[U71]
+[U83]
 English: Which blocks change x? Which blocks change y?
 Used in 1 place:
   [g910-t1-l1.json | no_match_predict | 3]
 Sesotho: 
 
-[U72]
+[U84]
 English: Say the sale out loud. What does the assistant do first? What do you get at the end?
 Used in 1 place:
   [g910-t1-l1.json | no_match | 2]
 Sesotho: 
 
-[U73]
+[U85]
 English: Fill in the first blank with what goes into the till and the second with what comes out.
 Used in 1 place:
   [g910-t1-l1.json | no_match | 3]
 Sesotho: 
 
-[U74]
+[U86]
 English: What goes in? What comes out?
 Used in 1 place:
   [g910-t1-l1.json | swapped_input_output | 1]
 Sesotho: 
 
-[U75]
+[U87]
 English: The input goes into the till. Does the slip go in, or come out?
 Used in 1 place:
   [g910-t1-l1.json | swapped_input_output | 2]
 Sesotho: 
 
-[U76]
+[U88]
 English: Swap your two answers and read the sentence again.
 Used in 1 place:
   [g910-t1-l1.json | swapped_input_output | 3]
 Sesotho: 
 
-[U77]
+[U89]
 English: What goes in? Say what the assistant types or scans.
 Used in 1 place:
   [g910-t1-l1.json | processing_as_input | 1]
 Sesotho: 
 
-[U78]
+[U90]
 English: Adding up happens inside the till. What does the assistant give the till first?
 Used in 1 place:
   [g910-t1-l1.json | processing_as_input | 2]
 Sesotho: 
 
-[U79]
+[U91]
 English: Think of the barcode or the price. Which one goes in?
 Used in 1 place:
   [g910-t1-l1.json | processing_as_input | 3]
 Sesotho: 
 
-[U80]
+[U92]
 English: Well done. Explain your answer to your partner in your own words.
 Used in 1 place:
   [g910-t1-l1.json | done | -]
 Sesotho: 
 
-End of sheet. Lines: 80
+End of sheet. Lines: 92

@@ -121,6 +121,58 @@
         ""
       ]
     },
+    "turn_wrong_way": {
+      "desc": "One turn goes the wrong way (left instead of right, or right instead of left).",
+      "en": [
+        "One of your turns goes the wrong way. Your robot ends on {end}. The goal is {target}.",
+        "Face the same way as the robot. Turn your body for each Turn card. Does it match the path?",
+        "Find the Turn card that sends the robot the wrong way. Try the other Turn card there."
+      ],
+      "st": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "turn_wrong_place": {
+      "desc": "A turn is one square too early or too late.",
+      "en": [
+        "Your turn is on the wrong square. Your robot ends on {end}. The goal is {target}.",
+        "Count the squares the robot walks before it turns. Is that where the path bends?",
+        "Move your Turn card one place. Walk the route again with a finger."
+      ],
+      "st": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "turn_missing": {
+      "desc": "The route needs one more Turn card.",
+      "en": [
+        "Your robot ends on {end}. The goal is {target}. Your route needs one more Turn card.",
+        "A robot only changes direction when it gets a Turn card. Where does the path bend?",
+        "Find the square where the path bends. Put a Turn card there."
+      ],
+      "st": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "turn_extra": {
+      "desc": "The route has one Turn card too many.",
+      "en": [
+        "Your robot ends on {end}. The goal is {target}. One Turn card is not needed.",
+        "Say each card out loud. After each turn, which way does the robot face?",
+        "Take one Turn card away and walk the route again. Does the robot reach {target}?"
+      ],
+      "st": [
+        "",
+        "",
+        ""
+      ]
+    },
     "off_grid": {
       "desc": "Robot walks off the grid.",
       "en": [

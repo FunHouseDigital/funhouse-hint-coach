@@ -510,5 +510,61 @@
     "attempt": "In a till sale, the input is money and the output is happy.",
     "expect": "no_match",
     "source": "synthetic, written by the author for testing. Replace with real learner attempts after the supervised session."
+  },
+  {
+    "pack": "t1-l1",
+    "exercise": "t1-e1",
+    "attempt": "F F F F",
+    "expect": "turn_missing",
+    "source": "synthetic, written by the author for testing. Replace with real learner attempts after the supervised session."
+  },
+  {
+    "pack": "t1-l1",
+    "exercise": "t1-e1",
+    "attempt": "F L F R F F",
+    "expect": "turn_extra",
+    "source": "synthetic, written by the author for testing. Replace with real learner attempts after the supervised session."
+  },
+  {
+    "pack": "t1-l1",
+    "exercise": "t1-e1",
+    "attempt": "F R F F F",
+    "expect": "turn_wrong_place",
+    "source": "synthetic, written by the author for testing. Replace with real learner attempts after the supervised session."
+  },
+  {
+    "pack": "t1-l1",
+    "exercise": "t1-e1",
+    "attempt": "F F L F F",
+    "expect": "lr_swapped",
+    "source": "synthetic, written by the author for testing. Replace with real learner attempts after the supervised session."
+  },
+  {
+    "pack": "t2-l1",
+    "exercise": "t2-e2",
+    "attempt": "R F2 R F2",
+    "expect": "turn_wrong_way",
+    "source": "synthetic, written by the author for testing. Replace with real learner attempts after the supervised session."
+  },
+  {
+    "pack": "t2-l1",
+    "exercise": "t2-e2",
+    "attempt": "F R F3",
+    "expect": "turn_wrong_place",
+    "source": "synthetic, written by the author for testing. Replace with real learner attempts after the supervised session."
+  },
+  {
+    "pack": "t2-l1",
+    "exercise": "t2-e2",
+    "attempt": "F2 F2",
+    "expect": "turn_missing",
+    "source": "synthetic, written by the author for testing. Replace with real learner attempts after the supervised session."
+  },
+  {
+    "pack": "t2-l1",
+    "exercise": "t2-e2",
+    "attempt": "F2 L R F2",
+    "expect": "turn_extra",
+    "source": "synthetic, written by the author for testing. Replace with real learner attempts after the supervised session."
   }
 ]

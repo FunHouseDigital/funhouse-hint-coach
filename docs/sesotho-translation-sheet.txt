@@ -70,6 +70,62 @@ Sesotho:
 English: Your route goes one step too far. Is there a Forward you can take away?
 Sesotho: 
 
+--- turn_wrong_way: One turn goes the wrong way (left instead of right, or right instead of left).
+
+[t1-l1.json | turn_wrong_way | 1]
+English: One of your turns goes the wrong way. Your robot ends on {end}. The goal is {target}.
+Sesotho: 
+
+[t1-l1.json | turn_wrong_way | 2]
+English: Face the same way as the robot. Turn your body for each Turn card. Does it match the path?
+Sesotho: 
+
+[t1-l1.json | turn_wrong_way | 3]
+English: Find the Turn card that sends the robot the wrong way. Try the other Turn card there.
+Sesotho: 
+
+--- turn_wrong_place: A turn is one square too early or too late.
+
+[t1-l1.json | turn_wrong_place | 1]
+English: Your turn is on the wrong square. Your robot ends on {end}. The goal is {target}.
+Sesotho: 
+
+[t1-l1.json | turn_wrong_place | 2]
+English: Count the squares the robot walks before it turns. Is that where the path bends?
+Sesotho: 
+
+[t1-l1.json | turn_wrong_place | 3]
+English: Move your Turn card one place. Walk the route again with a finger.
+Sesotho: 
+
+--- turn_missing: The route needs one more Turn card.
+
+[t1-l1.json | turn_missing | 1]
+English: Your robot ends on {end}. The goal is {target}. Your route needs one more Turn card.
+Sesotho: 
+
+[t1-l1.json | turn_missing | 2]
+English: A robot only changes direction when it gets a Turn card. Where does the path bend?
+Sesotho: 
+
+[t1-l1.json | turn_missing | 3]
+English: Find the square where the path bends. Put a Turn card there.
+Sesotho: 
+
+--- turn_extra: The route has one Turn card too many.
+
+[t1-l1.json | turn_extra | 1]
+English: Your robot ends on {end}. The goal is {target}. One Turn card is not needed.
+Sesotho: 
+
+[t1-l1.json | turn_extra | 2]
+English: Say each card out loud. After each turn, which way does the robot face?
+Sesotho: 
+
+[t1-l1.json | turn_extra | 3]
+English: Take one Turn card away and walk the route again. Does the robot reach {target}?
+Sesotho: 
+
 --- off_grid: Robot walks off the grid.
 
 [t1-l1.json | off_grid | 1]
@@ -202,6 +258,62 @@ Sesotho:
 
 [t2-l1.json | went_too_far | 3]
 English: Your route goes one step too far. Can you change a number or take a Forward away?
+Sesotho: 
+
+--- turn_wrong_way: One turn goes the wrong way (left instead of right, or right instead of left).
+
+[t2-l1.json | turn_wrong_way | 1]
+English: One of your turns goes the wrong way. Your robot ends on {end}. The goal is {target}.
+Sesotho: 
+
+[t2-l1.json | turn_wrong_way | 2]
+English: Face the same way as the robot. Turn your body for each Turn card. Does it match the path?
+Sesotho: 
+
+[t2-l1.json | turn_wrong_way | 3]
+English: Find the Turn card that sends the robot the wrong way. Try the other Turn card there.
+Sesotho: 
+
+--- turn_wrong_place: A turn is one square too early or too late.
+
+[t2-l1.json | turn_wrong_place | 1]
+English: Your turn is on the wrong square. Your robot ends on {end}. The goal is {target}.
+Sesotho: 
+
+[t2-l1.json | turn_wrong_place | 2]
+English: Count the squares the robot walks before it turns. Is that where the path bends?
+Sesotho: 
+
+[t2-l1.json | turn_wrong_place | 3]
+English: Move your Turn card one place. Walk the route again with a finger.
+Sesotho: 
+
+--- turn_missing: The route needs one more Turn card.
+
+[t2-l1.json | turn_missing | 1]
+English: Your robot ends on {end}. The goal is {target}. Your route needs one more Turn card.
+Sesotho: 
+
+[t2-l1.json | turn_missing | 2]
+English: A robot only changes direction when it gets a Turn card. Where does the path bend?
+Sesotho: 
+
+[t2-l1.json | turn_missing | 3]
+English: Find the square where the path bends. Put a Turn card there.
+Sesotho: 
+
+--- turn_extra: The route has one Turn card too many.
+
+[t2-l1.json | turn_extra | 1]
+English: Your robot ends on {end}. The goal is {target}. One Turn card is not needed.
+Sesotho: 
+
+[t2-l1.json | turn_extra | 2]
+English: Say each card out loud. After each turn, which way does the robot face?
+Sesotho: 
+
+[t2-l1.json | turn_extra | 3]
+English: Take one Turn card away and walk the route again. Does the robot reach {target}?
 Sesotho: 
 
 --- off_grid: Robot walks off the grid.
@@ -548,4 +660,4 @@ Sesotho:
 English: Well done. Explain your answer to your partner in your own words.
 Sesotho: 
 
-End of sheet. Entries: 112
+End of sheet. Entries: 136

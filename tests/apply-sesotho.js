@@ -29,7 +29,7 @@ const fillUnique = (text) => text.replace(/\[U(\d+)\]\r\nEnglish: ([^\r]*)\r\n((
 
 const full = buildSheet().text;
 const uniq = buildUniqueSheet();
-eq(uniq.count, 80, 'unique lines');
+eq(uniq.count, 92, 'unique lines');
 const committedUniq = readFileSync(join(root, 'docs/sesotho-unique-lines.txt'), 'utf8').replace(/^\uFEFF/, '');
 eq(committedUniq === uniq.text, true, 'docs/sesotho-unique-lines.txt is up to date');
 
@@ -40,7 +40,7 @@ eq(committedUniq === uniq.text, true, 'docs/sesotho-unique-lines.txt is up to da
   const packs = loadPacks(dir);
   const r = plan(packs, parseSheet(fillUnique(uniq.text)));
   eq(r.ok, true, 'unique sheet ok');
-  eq([r.summary.filled, r.summary.reused, r.summary.empty, r.summary.conflicts], [112, 0, 0, 0], 'unique sheet fills all 112');
+  eq([r.summary.filled, r.summary.reused, r.summary.empty, r.summary.conflicts], [136, 0, 0, 0], 'unique sheet fills all 136');
   writePacks(dir, dir, packs, r.changes);
   const after = loadPacks(dir);
   for (const f of PACK_FILES) eq(noSt(after[f]), noSt(before[f]), 'only st changed in ' + f);

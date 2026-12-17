@@ -59,6 +59,26 @@ function variants(route, delta) {
   return out;
 }
 
+// One-card-away mistakes that involve a turn. Each returns routes that differ from the learner's by exactly one change.
+const flip = (c) => ({ a: c.a === 'L' ? 'R' : 'L' });
+function turnVariants(route, kind) {
+  const out = [];
+  route.forEach((card, i) => {
+    const turn = card.a !== 'F';
+    if (kind === 'flipped' && turn) out.push(route.map((x, j) => (j === i ? flip(x) : x)));
+    if (kind === 'extra' && turn) out.push(route.filter((_, j) => j !== i));
+    if (kind === 'misplaced' && turn) {
+      // Move this turn one square earlier or later. A Forward of 2 or more is split in two.
+      const prev = route[i - 1];
+      const next = route[i + 1];
+      if (prev?.a === 'F') out.push([...route.slice(0, i - 1), ...(prev.n > 1 ? [{ a: 'F', n: prev.n - 1 }] : []), card, { a: 'F', n: 1 }, ...route.slice(i + 1)]);
+      if (next?.a === 'F') out.push([...route.slice(0, i), { a: 'F', n: 1 }, card, ...(next.n > 1 ? [{ a: 'F', n: next.n - 1 }] : []), ...route.slice(i + 2)]);
+    }
+  });
+  if (kind === 'missing') for (let i = 0; i <= route.length; i++) for (const a of ['L', 'R']) out.push([...route.slice(0, i), { a }, ...route.slice(i)]);
+  return out;
+}
+
 function evaluateRoute(ex, attempt) {
   const route = parseRoute(attempt);
   const real = simulate(route, ex);
@@ -75,6 +95,12 @@ function evaluateRoute(ex, attempt) {
   if (route.some((c) => c.a !== 'F') && hit(simulate(route, ex, { turnSteps: true }))) return { complete: false, misconception: 'turn_moves', detail };
   if (variants(route, +1).some((v) => hit(simulate(v, ex)))) return { complete: false, misconception: 'stopped_short', detail };
   if (variants(route, -1).some((v) => hit(simulate(v, ex)))) return { complete: false, misconception: 'went_too_far', detail };
+  // Single turn mistakes, checked before off_grid so a learner is told which turn to look at.
+  // The robot must also face the right way when the exercise names a facing.
+  const hitFacing = (v) => { const s = simulate(v, ex); return hit(s) && (!ex.target.facing || s.facing === ex.target.facing); };
+  for (const [id, kind] of [['turn_wrong_way', 'flipped'], ['turn_wrong_place', 'misplaced'], ['turn_extra', 'extra'], ['turn_missing', 'missing']]) {
+    if (turnVariants(route, kind).some(hitFacing)) return { complete: false, misconception: id, detail };
+  }
   if (real.off) return { complete: false, misconception: 'off_grid', detail };
   return { complete: false, misconception: 'no_match', detail };
 }
