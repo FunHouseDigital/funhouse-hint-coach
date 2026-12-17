@@ -230,6 +230,13 @@ textarea.sent { width: 100%; min-height: 7rem; font: inherit; font-size: 1.15rem
   .promptrow { flex-direction: column; gap: .5rem; }
 }
 @media (max-width: 359px) { .mats { grid-template-columns: minmax(0, 1fr); } }
+/* Phone turned sideways: a pinned Get hint bar would eat a quarter of the screen, so it scrolls with the page. */
+@media (max-width: 899px) and (max-height: 480px) {
+  .actions { position: static; padding: 0; margin-top: .9rem; background: none; border-top: 0; }
+  .actions button { flex: 0 1 auto; }
+  main { padding-bottom: 1rem; }
+  .hintbox { scroll-margin-bottom: 1rem; }
+}
 @media (min-width: 900px) {
   html { font-size: 20px; }
   main { grid-template-columns: minmax(0, 1.5fr) minmax(19rem, 1fr); padding-bottom: 1.5rem; align-items: start; }

@@ -64,7 +64,7 @@ What is different on phones and tablets (and any device with under 4 GB of memor
 | Hint progress (level, diagnosis per exercise) | page memory (`ladder` in `js/app.js`) | gone | gone |
 | Language choice, learner code typed | page memory | gone (back to English) | gone |
 | /eval results | page memory (`report` in `eval/eval.js`) | gone | gone |
-| App files, packs, eval cases, model | Cache API (`hint-coach-shell-v8`, `hint-coach-model-74a4da8c`) | kept | kept |
+| App files, packs, eval cases, model | Cache API (`hint-coach-shell-v9`, `hint-coach-model-74a4da8c`) | kept | kept |
 | Service worker | browser service worker registration | kept | kept |
 | Exported CSV, JSON or counts .txt | the Downloads folder (only when someone presses a download button) | kept | kept |
 
