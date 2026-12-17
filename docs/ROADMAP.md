@@ -15,7 +15,7 @@ Status words: **DONE** (built and pushed), **PARTLY** (started), **TODO** (not s
 | 3 | Wrong hardware: Windows-only `.cmd` launcher with a PowerShell bypass that antivirus dislikes; no phone path; desktop-only layout. | DONE for phones: installable web app, signed Android APK, mobile-first layout. PARTLY for laptops: the `.cmd` launcher is unchanged (see 3.3). |
 | 4 | Did not look world class. | DONE. Brand colours, Fredoka and Nunito fonts, Thuso, chunky buttons, Kids-app feel. Sentence screen and `/eval` page still have the older look. |
 | 5 | Language access unsolved: Sesotho empty, UI labels English even in Sesotho mode, no audio, no pictograms, no real i18n. | PARTLY. English audio done (236 clips, voice Ayanda) plus Listen buttons and device-voice fallback. Sesotho still empty. UI labels not translated. No pictograms. |
-| 6 | Nothing is saved, so no evidence. CSV has no timestamp, attempt count or time on task. No teacher view. | TODO. This is the main gap behind "prove it works". |
+| 6 | Nothing is saved, so no evidence. The CSV now has timestamp, time on task and attempt number (item 5.1). No teacher view. | TODO. This is the main gap behind "prove it works". |
 | 7 | Thin pedagogy: only a 3-step hint ladder. No worked examples, "show me", spaced revisits, or first-vs-tenth-attempt awareness. All hints are drafts never used with learners. | TODO. |
 | 8 | Not open source in practice: private, no contributor files, no CI, no pack schema or authoring tool, pinned-hash test blocks edits, manual cache bumps. | MOSTLY DONE. Public repo, contributing guide, code of conduct, security policy, issue forms, PR template, Android and Pages workflows. Still TODO: a test workflow, a pack schema and authoring tool, automatic cache versioning. |
 | 9 | Updates are expensive: re-copying about 500 MB by USB. | PARTLY. The Android app is 10 MB and the web copy 38 MB. The Windows USB pack is still about 530 MB (estimate) per update. |
@@ -61,7 +61,7 @@ Status words: **DONE** (built and pushed), **PARTLY** (started), **TODO** (not s
 
 | ID | Task | Who | Done when |
 |---|---|---|---|
-| 5.1 | Add a timestamp, attempt count and time on task to the CSV. Keep it free of names and free text. | bot | New columns documented in the README privacy table. |
+| 5.1 | DONE. Timestamp, time on task and attempt number are in the CSV. Free of names and free text. | bot | New columns documented in the README privacy table. |
 | 5.2 | Optional local progress saved on the device with an explicit facilitator switch, plus a simple teacher report (which hints help, which exercises stall). | bot, privacy review | Off by default; clear button still works. |
 | 5.3 | Run a small pilot with a class. Measure whether hints help (the Helpful / Not helpful ratings are already recorded). | HUMAN | One-page results. |
 | 5.4 | Notes are lost if Android closes the app in the background. Add a facilitator-triggered autosave or a warning. | bot | Notes survive a backgrounded app (when the switch in 5.2 is on). |

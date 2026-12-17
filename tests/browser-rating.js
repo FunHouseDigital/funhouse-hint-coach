@@ -91,12 +91,12 @@ try {
   await key(' ', 'Space', 32);
   eq(await state(), ['false', 'true', 'Thanks. Noted: not helpful.'], 'keyboard changes the rating');
   // The last two columns are the ISO-8601 timestamp (UTC) and whole seconds since the exercise opened.
-  const TAIL = /,(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z),(\d+)$/;
+  const TAIL = /,(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z),(\d+),(\d+)$/;
   const noTail = (line) => line.replace(TAIL, '');
   const row1 = (await csv()).split('\r\n')[1];
   eq(noTail(row1), 'L7,g910-e2,hint,1,distance_not_coordinate,not helpful,code', 'CSV row for hint 1');
-  eq(TAIL.test(row1), true, 'CSV row has timestamp and seconds on task');
-  eq(((await csv()).split('\r\n')[0]).endsWith(',timestamp,seconds_on_exercise'), true, 'CSV header has the two new columns');
+  eq(TAIL.exec(row1)?.[3], '1', 'CSV row has timestamp, seconds on task and attempt 1');
+  eq(((await csv()).split('\r\n')[0]).endsWith(',timestamp,seconds_on_exercise,attempt_number'), true, 'CSV header has the two new columns');
 
   // Level 2 is its own row, starts unrated.
   await mouseClick(btn('More help'));
@@ -104,6 +104,7 @@ try {
   eq(await state(), ['false', 'false', ''], 'hint 2 starts unrated');
   await mouseClick(btn('Helpful'));
   const rows = (await csv()).trim().split('\r\n');
+  eq(TAIL.exec(rows[2])?.[3], '2', 'second hint is attempt 2');
   eq(rows.slice(1).map(noTail), ['L7,g910-e2,hint,1,distance_not_coordinate,not helpful,code', 'L7,g910-e2,hint,2,distance_not_coordinate,helpful,code'], 'CSV has one rated row per hint shown');
 
   // Clear this learner's record removes the ratings too.

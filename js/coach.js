@@ -82,23 +82,24 @@ export function normaliseCode(s) {
 }
 
 export class Session {
-  constructor(now = () => Date.now()) { this.learner = null; this.rows = []; this.now = now; this.openedAt = now(); }
+  constructor(now = () => Date.now()) { this.learner = null; this.rows = []; this.now = now; this.openedAt = now(); this.attempts = 0; }
   // Call when an exercise is opened. seconds_on_exercise counts from here to the hint or answer event.
-  startExercise() { this.openedAt = this.now(); }
+  // attempt_number counts the rows (hint or answer events) added since then, so it restarts at 1 when the exercise reopens.
+  startExercise() { this.openedAt = this.now(); this.attempts = 0; }
   setLearner(code) { const c = normaliseCode(code); if (!c) return false; this.learner = c; return true; }
   add(row) {
     const t = this.now();
-    const r = { learner: this.learner, ...row, at: new Date(t).toISOString(), seconds: Math.max(0, Math.round((t - this.openedAt) / 1000)) };
+    const r = { learner: this.learner, ...row, at: new Date(t).toISOString(), seconds: Math.max(0, Math.round((t - this.openedAt) / 1000)), attempt: ++this.attempts };
     this.rows.push(r); return r;
   }
   // Both return how many rows were removed. Rows live in memory only, so removal is final.
   clearLearner(code) { const n = this.rows.length; this.rows = this.rows.filter((r) => r.learner !== code); return n - this.rows.length; }
   clearAll() { const n = this.rows.length; this.rows = []; return n; }
   toCsv() {
-    const head = ['learner_code', 'exercise_id', 'event', 'hint_level', 'diagnosis', 'rating', 'checked_by', 'timestamp', 'seconds_on_exercise'];
+    const head = ['learner_code', 'exercise_id', 'event', 'hint_level', 'diagnosis', 'rating', 'checked_by', 'timestamp', 'seconds_on_exercise', 'attempt_number'];
     const lines = [head.join(',')];
     for (const r of this.rows) {
-      lines.push([r.learner, r.exercise, r.event, r.level ?? '', r.diagnosis ?? '', r.rating ?? '', r.checkedBy ?? '', r.at, r.seconds].map(csvCell).join(','));
+      lines.push([r.learner, r.exercise, r.event, r.level ?? '', r.diagnosis ?? '', r.rating ?? '', r.checkedBy ?? '', r.at, r.seconds, r.attempt].map(csvCell).join(','));
     }
     return lines.join('\r\n') + '\r\n';
   }

@@ -59,14 +59,19 @@ clock += 42400; // 42.4 s later
 const row = s.add({ exercise: 't3-e1', event: 'hint', level: 1, diagnosis: 'wrong_then', checkedBy: 'model' });
 row.rating = 'helpful';
 const csv = s.toCsv().split('\r\n');
-eq(csv[0], 'learner_code,exercise_id,event,hint_level,diagnosis,rating,checked_by,timestamp,seconds_on_exercise', 'csv header');
-eq(csv[1], 'L4,t3-e1,hint,1,wrong_then,helpful,model,2026-03-02T08:00:42.400Z,42', 'csv row has ISO timestamp and seconds');
+eq(csv[0], 'learner_code,exercise_id,event,hint_level,diagnosis,rating,checked_by,timestamp,seconds_on_exercise,attempt_number', 'csv header');
+eq(csv[1], 'L4,t3-e1,hint,1,wrong_then,helpful,model,2026-03-02T08:00:42.400Z,42,1', 'csv row has ISO timestamp, seconds and attempt 1');
 clock += 20000;
 const row2 = s.add({ exercise: 't3-e1', event: 'done', checkedBy: 'model' });
-eq([row2.at, row2.seconds], ['2026-03-02T08:01:02.400Z', 62], 'done row: ISO timestamp, seconds from exercise open');
+eq([row2.at, row2.seconds, row2.attempt], ['2026-03-02T08:01:02.400Z', 62, 2], 'done row: ISO timestamp, seconds from exercise open, attempt 2');
 const s2 = new Session(() => clock);
 s2.setLearner('L9'); clock += 5000; s2.startExercise(); clock += 3000;
-eq(s2.add({ exercise: 't1-e1', event: 'done', checkedBy: 'code' }).seconds, 3, 'timer restarts when an exercise opens');
+const r2 = s2.add({ exercise: 't1-e1', event: 'done', checkedBy: 'code' });
+eq([r2.seconds, r2.attempt], [3, 1], 'timer and attempt count restart when an exercise opens');
+s2.add({ exercise: 't1-e1', event: 'hint', level: 1, checkedBy: 'code' });
+eq(s2.rows[1].attempt, 2, 'attempt count goes up within one exercise');
+s2.startExercise();
+eq(s2.add({ exercise: 't1-e2', event: 'hint', level: 1, checkedBy: 'code' }).attempt, 1, 'attempt count restarts on reopen');
 
 // clearing records
 s.setLearner('L5');
