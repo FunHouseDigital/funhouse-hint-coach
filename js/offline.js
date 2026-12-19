@@ -3,7 +3,7 @@
 import { MODEL, canRunModel, IN_APK } from './config.js';
 
 // Must match the names in sw.js. Bump the shell version on every release so updates arrive.
-const SHELL = 'hint-coach-shell-v12';
+const SHELL = 'hint-coach-shell-v13';
 const MODEL_CACHE = 'hint-coach-model-' + MODEL.sha256.slice(0, 8);
 const base = new URL('../', import.meta.url);
 export const CORE_FILES = [

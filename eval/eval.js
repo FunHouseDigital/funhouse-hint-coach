@@ -6,7 +6,13 @@ import { MODEL, GEN } from '../js/config.js';
 import { countsText } from './counts.js';
 
 const $ = (id) => document.getElementById(id);
-const status = (t) => { $('status').textContent = t; };
+// state: waiting, working, done or error. It sets the look of the status line. The words always say the same thing too.
+const HELP = {
+  error: 'Nothing is lost. Check that the model file is in the models folder (see the README), then press button 2 again. Button 1 does not need the model.',
+  working: 'Please wait. Do not close this tab.',
+};
+const status = (t, state = 'waiting') => { $('status').textContent = t; $('status').dataset.state = state; $('statusHelp').textContent = HELP[state] ?? ''; };
+const HEAD = ['#', 'Exercise', 'Attempt', 'Expected', 'Code / keyword', 'Model', 'Model reply', 'ms'];
 const got = (r) => (r.complete ? 'ok' : r.misconception);
 const median = (a) => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
@@ -46,7 +52,7 @@ async function uaMemory() {
 
 function row(cells, cls = []) {
   const tr = document.createElement('tr');
-  cells.forEach((c, i) => { const td = document.createElement('td'); td.textContent = c ?? ''; if (cls[i]) td.className = cls[i]; tr.append(td); });
+  cells.forEach((c, i) => { const td = document.createElement('td'); td.textContent = c ?? ''; td.dataset.label = HEAD[i]; if (cls[i]) td.className = cls[i]; tr.append(td); });
   $('cases').tBodies[0].append(tr);
 }
 function summary() {
@@ -68,16 +74,24 @@ function summary() {
     lines.push(['Model load ms (one time)', t.loadMs?.toFixed(0)]);
     lines.push(['Peak memory', t.peakMemory]);
   }
+  const r = [];
+  if (s.code) r.push(`Code checks: ${s.code.pass} of ${s.code.total} pass.`);
+  if (s.sentence) {
+    const t = s.sentence; const d = t.model.correct - t.keyword.correct;
+    r.push(`Sentence cases: the model got ${t.model.correct} of ${t.total} right and the keyword check got ${t.keyword.correct} of ${t.total}.`);
+    r.push(d > 0 ? `The model is ahead by ${d}.` : d < 0 ? `The keyword check is ahead by ${-d}.` : 'They are level.');
+  } else if (s.code) r.push('Press button 2 to compare the model with the keyword check.');
+  if (r.length) $('readout').textContent = r.join(' ');
   const body = $('sum').tBodies[0];
   body.replaceChildren(...lines.map(([k, v]) => { const tr = document.createElement('tr'); const th = document.createElement('th'); th.textContent = k; const td = document.createElement('td'); td.textContent = v; tr.append(th, td); return tr; }));
 }
 
 async function setup() {
-  status('Loading cases...');
+  status('Loading cases...', 'working');
   packs = await loadPacks('../');
   cases = await (await fetch('cases.json')).json();
   report.device = device();
-  status(`${cases.length} synthetic cases loaded.`);
+  status(`${cases.length} synthetic cases loaded.`, 'done');
   summary();
 }
 
@@ -101,7 +115,7 @@ $('runCode').addEventListener('click', () => {
   report.startedAt ??= new Date().toISOString();
   $('dl').disabled = false; $('dlTxt').disabled = false;
   summary();
-  status(`Code checks: ${pass} of ${total} pass.`);
+  status(`Code checks: ${pass} of ${total} pass.`, pass === total ? 'done' : 'error');
 });
 
 $('runSent').addEventListener('click', async () => {
@@ -109,7 +123,7 @@ $('runSent').addEventListener('click', async () => {
   try {
     report.startedAt ??= new Date().toISOString();
     const t0 = performance.now();
-    await ensureModel((g, t) => status(`Loading the helper model: ${Math.round(g / 1e6)} of ${Math.round(t / 1e6)} MB`));
+    await ensureModel((g, t) => status(`Loading the helper model: ${Math.round(g / 1e6)} of ${Math.round(t / 1e6)} MB`, 'working'));
     const loadMs = performance.now() - t0;
     report.device = device();
     const list = cases.map((c, i) => ({ c, n: i + 1 })).filter(({ c }) => exFor(c).type === 'sentence');
@@ -117,7 +131,7 @@ $('runSent').addEventListener('click', async () => {
     let modelCorrect = 0, modelUnclear = 0, keywordCorrect = 0, appCorrect = 0;
     report.sentenceCases = [];
     for (const [k, { c, n }] of list.entries()) {
-      status(`Sentence case ${k + 1} of ${list.length}...`);
+      status(`Sentence case ${k + 1} of ${list.length}...`, 'working');
       const ex = exFor(c);
       const pack = packs[c.pack];
       const kw = got(evaluate(ex, c.attempt));
@@ -140,9 +154,9 @@ $('runSent').addEventListener('click', async () => {
     report.summary.sentence = { total: list.length, model: { correct: modelCorrect, total: list.length, unclear: modelUnclear }, keyword: { correct: keywordCorrect, total: list.length }, app: { correct: appCorrect, total: list.length }, medianMs: median(times), slowestMs: Math.max(...times), loadMs, peakMemory, peakJsHeapBytes: peakHeap, uaMemoryBytes: ua };
     $('dl').disabled = false; $('dlTxt').disabled = false;
     summary();
-    status('Sentence cases done.');
+    status('Sentence cases done.', 'done');
   } catch (e) {
-    status('Error: ' + e.message);
+    status('Error: ' + e.message, 'error');
   } finally {
     $('runSent').disabled = false;
   }
@@ -169,4 +183,4 @@ $('dlTxt').addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 
-setup().catch((e) => status('Error: ' + e.message));
+setup().catch((e) => status('Error: ' + e.message, 'error'));

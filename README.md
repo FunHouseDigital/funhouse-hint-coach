@@ -21,6 +21,7 @@ It runs in the browser on the laptop itself. It needs no internet after the firs
 
 ## Look, fonts, mascot and voice
 
+- **Sentence screen and /eval page.** Both now use the same look as the other screens: a labelled sentence box with a state line (waiting, ready, thinking, answered, error), and an eval page with numbered steps, plain-language help, a one-line read-out and results that stack as cards on a phone. Only style and layout changed, the measurements and downloads are the same. Checked by `tests/browser-screens.js` at 360x740 and 1366x768. Before and after pictures are in `docs/previews/` (`sentence-` and `eval-`).
 - **Look.** FunHouse brand colours (navy, teal, gold, sky), chunky buttons, big touch targets, phone first. All in `css/app.css`.
 - **Fonts.** Fredoka (headings, buttons) and Nunito (reading text), both SIL OFL, as local files in `fonts/`. Latin and Latin Extended, so Sesotho letters such as ê, ô and š show correctly. No web fonts are fetched.
 - **Thuso.** The FunHouse mascot, in `img/thuso/` (copied unmodified from funhousedigital.com). He waves on a new exercise, points when a hint shows, thinks while the model works and cheers on "Well done". Check the licence note in `NOTICE` (item 6).
@@ -64,7 +65,7 @@ What is different on phones and tablets (and any device with under 4 GB of memor
 | Hint progress (level, diagnosis per exercise) | page memory (`ladder` in `js/app.js`) | gone | gone |
 | Language choice, learner code typed | page memory | gone (back to English) | gone |
 | /eval results | page memory (`report` in `eval/eval.js`) | gone | gone |
-| App files, packs, eval cases, model | Cache API (`hint-coach-shell-v12`, `hint-coach-model-74a4da8c`) | kept | kept |
+| App files, packs, eval cases, model | Cache API (`hint-coach-shell-v13`, `hint-coach-model-74a4da8c`) | kept | kept |
 | Service worker | browser service worker registration | kept | kept |
 | Exported CSV, JSON or counts .txt | the Downloads folder (only when someone presses a download button) | kept | kept |
 

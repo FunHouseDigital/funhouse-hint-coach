@@ -2,36 +2,59 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hint Coach eval (synthetic cases)</title>
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b3d7a">
 <link rel="stylesheet" href="../css/app.css">
-<style>
-  .wrap { padding: .6rem 1rem; }
-  table { border-collapse: collapse; margin: .5rem 0; font-size: .85rem; }
-  th, td { border: 1px solid var(--line); padding: .15rem .4rem; text-align: left; vertical-align: top; }
-  .pass { color: var(--good); font-weight: 700; }
-  .fail { color: var(--bad); font-weight: 700; }
-  .warn { background: #fffbeb; border: 2px solid #b45309; border-radius: 10px; padding: .4rem .8rem; }
-  .sum td, .sum th { font-size: 1rem; }
-</style>
 </head>
-<body>
-<header class="top"><h1>Eval: synthetic cases</h1><a href="../" style="color:#fff">Back to the app</a></header>
-<div class="wrap">
-  <p class="warn">All cases in eval/cases.json are <strong>synthetic</strong>, written by the author for testing. They are not learner data. Numbers here are only valid for the laptop and browser that ran them. Results are kept in memory only and are gone when this tab closes, so download them first.</p>
-  <div class="actions">
-    <button type="button" id="runCode" class="primary">1. Check route, sort and predict</button>
-    <button type="button" id="runSent" class="primary">2. Run sentence cases (model and keyword)</button>
-    <button type="button" id="dl" disabled>Download full report (JSON)</button>
-    <button type="button" id="dlTxt" disabled>Download counts (.txt)</button>
-  </div>
-  <div id="status" role="status" aria-live="polite" class="status"></div>
-  <h2>Summary</h2>
-  <table class="sum" id="sum"><tbody></tbody></table>
-  <h2>Cases</h2>
-  <table id="cases"><thead><tr><th>#</th><th>Exercise</th><th>Attempt</th><th>Expected</th><th>Code / keyword</th><th>Model</th><th>Model reply</th><th>ms</th></tr></thead><tbody></tbody></table>
-</div>
+<body class="evalbody">
+<header class="top">
+  <div class="brand"><img src="../img/thuso/thuso-wave-dark.svg" alt="" width="46" height="46"><h1>Eval page</h1></div>
+  <div class="tools"><a class="btnlink" href="../">Back to the app</a></div>
+</header>
+<main class="evalpage">
+  <section class="work">
+    <h2>What is this page?</h2>
+    <p>This page is for the teacher or founder. It tests the app on this laptop. It compares two ways of reading a child's sentence: the helper <strong>model</strong> and the simple <strong>keyword check</strong>. Use it to decide if the big model file is worth keeping.</p>
+    <p class="warn">All cases in eval/cases.json are <strong>synthetic</strong>, written by the author for testing. They are not learner data. Numbers here are only valid for the laptop and browser that ran them. Results are kept in memory only and are gone when this tab closes, so download them first.</p>
+  </section>
+
+  <section class="work">
+    <h2>What to do</h2>
+    <ol class="steps">
+      <li>
+        <div class="stepbody"><button type="button" id="runCode" class="primary">1. Check route, sort and predict</button>
+        <p>Quick. Takes a second. Checks the three exercise types that need no model.</p></div>
+      </li>
+      <li>
+        <div class="stepbody"><button type="button" id="runSent" class="primary">2. Run sentence cases (model and keyword)</button>
+        <p>Slow. The first run loads the 491 MB model, so wait a few minutes. Keep this tab open.</p></div>
+      </li>
+      <li>
+        <div class="stepbody"><div class="evalactions"><button type="button" id="dl" disabled>Download full report (JSON)</button>
+        <button type="button" id="dlTxt" disabled>Download counts (.txt)</button></div>
+        <p>Save the results before you close the tab. The counts file holds numbers only and is the one to send.</p></div>
+      </li>
+    </ol>
+    <div id="status" role="status" aria-live="polite" class="status evalstatus" data-state="waiting"></div>
+    <p id="statusHelp" class="statushelp"></p>
+  </section>
+
+  <section class="work">
+    <h2>Results</h2>
+    <p id="readout" class="readout" aria-live="polite">No results yet. Press button 1 or button 2.</p>
+    <details id="winHelp" class="winhelp">
+      <summary>What does "model clearly wins" mean?</summary>
+      <p>The model clearly wins when it gets noticeably more sentence cases right than the keyword check does, and its answers come back fast enough for a child to wait. If it does not, drop the model and save about 500 MB.</p>
+    </details>
+    <h3>Summary</h3>
+    <table class="sum" id="sum"><tbody></tbody></table>
+    <h3>Cases</h3>
+    <p class="small">Each row is one test sentence or answer. A tick means the app read it right. A cross means it did not.</p>
+    <table id="cases" class="cases"><thead><tr><th>#</th><th>Exercise</th><th>Attempt</th><th>Expected</th><th>Code / keyword</th><th>Model</th><th>Model reply</th><th>ms</th></tr></thead><tbody></tbody></table>
+  </section>
+</main>
 <script type="module" src="eval.js"></script>
 </body>
 </html>

@@ -111,7 +111,7 @@ function setLang(l) {
 
 function openExercise(i) {
   cur = list[i]; session.startExercise();
-  stopSpeaking(); setCoach('wave');
+  stopSpeaking(); setCoach('wave'); setSentState = null; $('status').classList.remove('err');
   ladder = newLadder(); shown = new Map(); lastHint = null; cache = null;
   $('exTitle').textContent = cur.ex.title;
   $('exPrompt').textContent = cur.ex.prompt;
@@ -314,9 +314,27 @@ function predictScreen(root, ex) {
 }
 
 // ---------- sentence ----------
+// States: waiting (empty box), ready (has words), thinking (model or keyword check running), answered, error.
+// The words sit next to a symbol so colour is never the only signal.
+const SENT_WORDS = {
+  waiting: 'Waiting for your sentence. Type it in the box.',
+  ready: 'Ready. Press Get hint.',
+  thinking: 'Thinking. Please wait.',
+  answered: 'Answered. Read the hint, then change your sentence if you like.',
+  error: 'Something went wrong. Press Get hint to try again.',
+};
+let setSentState = null;
 function sentenceScreen(root) {
-  const t = el('textarea', { id: 'sent', class: 'sent', rows: '3', 'aria-label': 'Your sentence', oninput: answerChanged });
-  root.append(t);
+  const state = el('p', { id: 'sentState', class: 'sentstate' });
+  const t = el('textarea', { id: 'sent', class: 'sent', rows: '3', 'aria-describedby': 'sentNote sentState' });
+  const show = (s) => { state.dataset.state = s; state.textContent = SENT_WORDS[s]; };
+  setSentState = show;
+  t.addEventListener('input', () => { answerChanged(); show(t.value.trim() ? 'ready' : 'waiting'); });
+  show('waiting');
+  root.append(el('div', { class: 'sentbox' },
+    el('label', { for: 'sent' }, 'Your sentence'),
+    el('p', { id: 'sentNote', class: 'sentnote' }, 'Write it in your own words. A hint is help, not marks.'),
+    t, state));
   return () => ({ ok: t.value.trim().length > 0, value: t.value.trim(), why: 'Write your sentence first.' });
 }
 
@@ -326,6 +344,8 @@ async function requestHint(more) {
   const a = answer();
   if (!a.ok) { $('status').textContent = a.why; return; }
   busy = true; setButtons(true);
+  $('status').classList.remove('err');
+  setSentState?.('thinking');
   try {
     const key = JSON.stringify(a.value);
     let result;
@@ -336,6 +356,7 @@ async function requestHint(more) {
     }
     const step = stepLadder(ladder, result, more);
     $('status').textContent = '';
+    setSentState?.('answered');
     if (step.kind === 'done') return showDone(result);
     if (step.kind === 'ask') return showAsk(result);
     const rowKey = step.id + ':' + step.level;
@@ -348,6 +369,8 @@ async function requestHint(more) {
     renderHint();
   } catch (e) {
     $('status').textContent = 'Something went wrong: ' + e.message;
+    $('status').classList.add('err');
+    setSentState?.('error');
   } finally {
     busy = false; setButtons(false);
   }

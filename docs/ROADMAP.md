@@ -52,7 +52,7 @@ Status words: **DONE** (built and pushed), **PARTLY** (started), **TODO** (not s
 | 4.3 | New hint types: a worked example, a "show me" step before "ask your facilitator", and revisit of missed concepts. | bot, teacher review | Pack format documents each step. |
 | 4.4 | More content: aim for hundreds of exercises across the lessons, each with a question, common mistakes and three hints. Use the Exercise idea issue form. | teachers + bots | Counts per grade published in the README. |
 | 4.5 | DONE (route turn mistakes: turn_wrong_way, turn_wrong_place, turn_missing, turn_extra). More route misconceptions in the engine so fewer answers fall into "no match" and the generic hint. | bot | New cases in `eval/cases.json`; pinned hashes updated with a reason. |
-| 4.6 | Restyle the sentence screen and the `/eval` page to match the new look. | bot | Screenshots at 360 px and 1366 px. |
+| 4.6 | DONE (sentence screen and `/eval` restyled, shell cache v13, `tests/browser-screens.js`, before and after shots in `docs/previews/`). Restyle the sentence screen and the `/eval` page to match the new look. | bot | Screenshots at 360 px and 1366 px. |
 | 4.7 | Pictures for the hint steps and the sort cards so pre-readers can use them. | design + bot | Cards show a picture and the word. |
 | 4.8 | Pack schema (JSON Schema) and an authoring tool so a teacher can write an exercise without editing JSON. | bot | A pack that fails the schema is rejected in CI. |
 | 4.9 | Make the learner code pattern configurable (`L1` only today). | bot | Documented setting. |
