@@ -44,6 +44,6 @@ Third-party parts
                 use needs FunHouse Digital's permission. Anyone making their own version should replace the pictures.
 
 7. Spoken hints (audio/*.mp3, only when generated with scripts/make-audio.js)
-   Source:      Amazon Polly, voice Ayanda (South African English), generated from the pack texts.
+   Source:      Amazon Polly, voice Ayanda (South African English, generative engine), generated from the pack texts.
    Terms:       AWS states there are no restrictions on storing and reusing speech Polly generates
                 (https://aws.amazon.com/polly/faqs/). The audio carries the same licence as the pack texts it reads (CC BY 4.0).

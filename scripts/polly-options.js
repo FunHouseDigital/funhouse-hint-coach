@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
 export const PRICE_PER_MILLION = { neural: 16, generative: 30 };
 export const ENGINES = Object.keys(PRICE_PER_MILLION);
 
-// Reads --engine, --generative (same as --engine generative), --voice and --region. Defaults match the clips already in audio/.
+// Reads --engine (neural or generative), --generative (same as --engine generative), --voice and --region. Defaults match the clips already in audio/.
 export function parseOptions(args) {
   const opt = (n, d) => {
     const i = args.indexOf(n);
@@ -16,7 +16,7 @@ export function parseOptions(args) {
     if (!v || v.startsWith('--')) throw new Error(`${n} needs a value`);
     return v;
   };
-  const engine = opt('--engine', args.includes('--generative') ? 'generative' : 'neural');
+  const engine = opt('--engine', 'generative');
   if (!ENGINES.includes(engine)) throw new Error(`--engine must be one of ${ENGINES.join(', ')}`);
   const voice = opt('--voice', 'Ayanda');
   if (!/^[A-Za-z]{2,20}$/.test(voice)) throw new Error('--voice must be a Polly voice name such as Ayanda');
@@ -26,7 +26,7 @@ export function parseOptions(args) {
 }
 
 // The name is a hash of voice, engine and text, so a new voice or engine never reuses an old clip.
-// Do not change this format: it keeps the 503 clips made with Ayanda neural valid.
+// Do not change this format: it keeps the 503 clips made with Ayanda generative valid.
 export const fileFor = (voice, engine, text) => createHash('sha1').update(`${voice}|${engine}|${text}`).digest('hex').slice(0, 16) + '.mp3';
 
 export const estimateUsd = (chars, engine) => (chars * PRICE_PER_MILLION[engine]) / 1e6;

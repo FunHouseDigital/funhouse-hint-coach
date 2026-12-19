@@ -2,8 +2,8 @@
 // Run this on a PC that has the AWS CLI set up (aws configure, or SSO). The app only needs the finished files.
 //
 //   node scripts/make-audio.js --dry              list what would be spoken and how many characters (no AWS needed)
-//   node scripts/make-audio.js                    generate missing clips into audio/ (neural voice Ayanda)
-//   node scripts/make-audio.js --engine generative --voice Ayanda   another engine or voice (--generative is a short form)
+//   node scripts/make-audio.js                    generate missing clips into audio/ (generative voice Ayanda)
+//   node scripts/make-audio.js --engine neural --voice Amy   another engine or voice
 //   node scripts/make-audio.js --prune            after making clips, delete clips that index.json no longer lists
 //   node scripts/make-audio.js --region eu-west-1 use another region (the voice must be available there)
 //

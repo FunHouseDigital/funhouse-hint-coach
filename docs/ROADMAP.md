@@ -97,7 +97,7 @@ Status words: **DONE** (built and pushed), **PARTLY** (started), **TODO** (not s
 
 - Visual design in two passes: [css/app.css](../css/app.css), Fredoka and Nunito fonts, Thuso poses, icons, mobile first.
 - Sort screen with drag and drop plus tap; predict screen with a live stage.
-- Listen buttons, 236 spoken clips (Ayanda, South African English), device-voice fallback, audio saved for offline use.
+- Listen buttons, 503 spoken clips (Ayanda generative, South African English), device-voice fallback, audio saved for offline use.
 - Installable web app with Thuso icons and a manifest; phones skip the model and its 29 MB runtime.
 - Android app: [android/README.md](../android/README.md), signed `HintCoach.apk` built by a GitHub Action with your own key, no internet permission, share-sheet export.
 - Web pack for any host and a GitHub Pages workflow (waiting for Pages to be switched on).

@@ -1,7 +1,6 @@
 # Listen voices
 
-Listen plays a clip from `audio/` when one exists. Today the 503 clips use Amazon Polly voice **Ayanda** (South African English, en-ZA) on the **neural** engine.
-Polly also offers Ayanda on the **generative** engine, which AWS describes as its most human and expressive engine.
+Listen plays a clip from `audio/` when one exists. The 503 English clips shipped in v0.3.0 use Amazon Polly voice **Ayanda** (South African English, en-ZA) on the **generative** engine, region us-east-1 (engine generative, voice Ayanda, region us-east-1). AWS describes generative as its most human and expressive engine. The earlier neural clips (v0.2.0 and before) are replaced.
 
 ## What AWS says (checked 2026-12-19)
 
@@ -13,7 +12,7 @@ Polly also offers Ayanda on the **generative** engine, which AWS describes as it
 | Size of one request | 3,000 billed characters. Our longest line is far below that. | [Quotas](https://docs.aws.amazon.com/polly/latest/dg/limits.html) |
 | Price per million characters | Neural USD 16, generative USD 30 (us-east-1). | [Pricing](https://aws.amazon.com/polly/pricing/) |
 
-Cost of all 503 clips (34,503 characters): neural about USD 0.55, generative about USD 1.04. `--dry` prints this for you.
+Cost of all 503 clips (34,503 characters): generative about USD 1.04 (neural would be about USD 0.55). `--dry` prints this for you.
 
 AWS notes that a model update can change how a generative voice sounds a little over time, and that it can very rarely cut or add a word at the end of a line.
 Listen to the clips once after making them.
@@ -24,7 +23,7 @@ Amazon Polly has no Sesotho or isiXhosa voice, so those lines have no clip. In t
 
 ## 1. Listen to samples first
 
-Six real sentences, each in Ayanda neural (A, today) and Ayanda generative (B). About 860 characters, about USD 0.02. Nothing in `audio/` changes.
+Six real sentences, each in Ayanda neural (A, the older voice) and Ayanda generative (B, the shipped voice). About 860 characters, about USD 0.02. Nothing in `audio/` changes.
 
 ```powershell
 cd C:\Users\AyabulelaYokwana\Projects\funhouse-hint-coach
@@ -36,22 +35,22 @@ node scripts/make-audio-samples.js
 
 Then open `C:\Users\AyabulelaYokwana\Projects\funhouse-hint-coach\voice-samples\index.html` in a browser. The folder `voice-samples/` is git-ignored.
 
-## 2. Make all the clips with the chosen voice
+## 2. Regenerate all the clips (Ayanda generative)
 
-File names are a hash of voice, engine and text, so a new engine never reuses an old clip, and the 503 neural clips keep their names.
+File names are a hash of voice, engine and text, so a new engine never reuses an old clip, and the 503 generative clips have their own names.
 `audio/index.json` maps each text to its file and records the voice and engine. The app finds clips only through that map.
 
 ```powershell
 cd C:\Users\AyabulelaYokwana\Projects\funhouse-hint-coach
 aws sso login --profile funhouse
 $env:AWS_PROFILE = 'funhouse'
-node scripts/make-audio.js --engine generative --voice Ayanda --dry
-node scripts/make-audio.js --engine generative --voice Ayanda --prune
+node scripts/make-audio.js --dry                # generative Ayanda in us-east-1 is the default
+node scripts/make-audio.js --prune
 npm test
 git add audio
 git commit -m "Regenerate Listen clips with Ayanda generative"
 ```
 
-Only English is made. Any hand-added Sesotho clips under `st` in `index.json` are kept. `--prune` deletes the old neural clips that the new index no longer lists, so the app and USB pack do not carry both (git can restore them).
+Only English is made. Any hand-added Sesotho clips under `st` in `index.json` are kept. `--prune` deletes old clips that the new index no longer lists, so the app and USB pack do not carry both (git can restore them).
 
 After that, bump the shell cache name (`sw.js`, `js/offline.js`, README table), rebuild the Android app and the web pack, and update the audio size text in the README and on the website, because the clips will be a different size.

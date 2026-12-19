@@ -28,7 +28,7 @@ It runs in the browser on the laptop itself. It needs no internet after the firs
 - **Sort.** Tap a card then a mat, or drag a card onto a mat (mouse, finger or pen).
 - **Predict.** A stage drawn like the Scratch stage (x -240 to 240, y -180 to 180) plots the learner's own guess as they type or use the + and - buttons. The right answer is never drawn.
 - **Listen.** Every question and hint has a Listen button. It plays a clip from `audio/` when one exists, otherwise the laptop's or phone's own voice (it prefers South African English), otherwise it says no voice is installed.
-- **Making the voice clips.** On a PC with the AWS CLI set up: `node scripts/make-audio.js --dry` shows what would be spoken, then `node scripts/make-audio.js` makes the clips with Amazon Polly (voice Ayanda, South African English, neural). It skips clips that already exist. Commit the new `audio/` folder; the USB pack and the offline cache pick it up. For other voices and engines, and the cost, see [docs/voices.md](docs/voices.md). Amazon Polly has no Sesotho voice, so Sesotho needs recordings from a Sesotho speaker (add them to `audio/index.json` under `st`).
+- **Making the voice clips.** On a PC with the AWS CLI set up: `node scripts/make-audio.js --dry` shows what would be spoken, then `node scripts/make-audio.js` makes the clips with Amazon Polly (voice Ayanda, South African English, generative engine, region us-east-1). It skips clips that already exist. Commit the new `audio/` folder; the USB pack and the offline cache pick it up. For another voice or engine (for example `--engine neural`), and the cost, see [docs/voices.md](docs/voices.md). Amazon Polly has no Sesotho voice, so Sesotho needs recordings from a Sesotho speaker (add them to `audio/index.json` under `st`).
 
 ## Android phones
 
@@ -65,7 +65,7 @@ What is different on phones and tablets (and any device with under 4 GB of memor
 | Hint progress (level, diagnosis per exercise) | page memory (`ladder` in `js/app.js`) | gone | gone |
 | Language choice, learner code typed | page memory | gone (back to English) | gone |
 | /eval results | page memory (`report` in `eval/eval.js`) | gone | gone |
-| App files, packs, eval cases, model | Cache API (`hint-coach-shell-v13`, `hint-coach-model-74a4da8c`) | kept | kept |
+| App files, packs, eval cases, model | Cache API (`hint-coach-shell-v14`, `hint-coach-model-74a4da8c`) | kept | kept |
 | Service worker | browser service worker registration | kept | kept |
 | Exported CSV, JSON or counts .txt | the Downloads folder (only when someone presses a download button) | kept | kept |
 
@@ -282,7 +282,7 @@ npm test
 - wllama: MIT, see `vendor/wllama/LICENCE`. wllama-compat: MIT, see `vendor/wllama-compat/LICENCE` (a copy of the wllama notice, because the compat package ships no licence file; see `vendor/README.md`).
 - Model: Apache 2.0. The licence file from the pinned Qwen repo revision is `licenses/Qwen2.5-0.5B-Instruct-LICENSE.txt`. The model file is not in this repo and is used unmodified.
 - Fonts (Fredoka, Nunito): SIL Open Font License 1.1, see `licenses/Fredoka-OFL.txt` and `licenses/Nunito-OFL.txt`.
-- Spoken hints (`audio/`): made with Amazon Polly (voice Ayanda). AWS places no restriction on reusing the generated speech. The audio carries the same licence as the hint texts it reads (CC BY 4.0).
+- Spoken hints (`audio/`): made with Amazon Polly (voice Ayanda, generative engine). AWS places no restriction on reusing the generated speech. The audio carries the same licence as the hint texts it reads (CC BY 4.0).
 - **Thuso the mascot (`img/thuso/`, the app icons and `android/` launcher icons): copyright FunHouse Digital, all rights reserved.** It is not covered by the MIT or CC BY licences above. You may run and share this app with the artwork as it is. For any other use, ask FunHouse Digital first. Replace the pictures to make your own version.
 - `NOTICE` lists every third-party part, with source, version, sha256 and licence.
 - In the USB pack, `NOTICE` and the Qwen licence are in `app/` (as `app/NOTICE` and `app/licenses/`) and again next to the model in `app/models/`.
