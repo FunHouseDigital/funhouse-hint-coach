@@ -13,3 +13,6 @@ android/app/build/
 android/local.properties
 *.jks
 *.keystore
+
+# Voice sample clips (scripts/make-audio-samples.js)
+voice-samples/

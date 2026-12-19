@@ -28,7 +28,7 @@ It runs in the browser on the laptop itself. It needs no internet after the firs
 - **Sort.** Tap a card then a mat, or drag a card onto a mat (mouse, finger or pen).
 - **Predict.** A stage drawn like the Scratch stage (x -240 to 240, y -180 to 180) plots the learner's own guess as they type or use the + and - buttons. The right answer is never drawn.
 - **Listen.** Every question and hint has a Listen button. It plays a clip from `audio/` when one exists, otherwise the laptop's or phone's own voice (it prefers South African English), otherwise it says no voice is installed.
-- **Making the voice clips.** On a PC with the AWS CLI set up: `node scripts/make-audio.js --dry` shows what would be spoken, then `node scripts/make-audio.js` makes the clips with Amazon Polly (voice Ayanda, South African English, neural). It skips clips that already exist. Commit the new `audio/` folder; the USB pack and the offline cache pick it up. Amazon Polly has no Sesotho voice, so Sesotho needs recordings from a Sesotho speaker (add them to `audio/index.json` under `st`).
+- **Making the voice clips.** On a PC with the AWS CLI set up: `node scripts/make-audio.js --dry` shows what would be spoken, then `node scripts/make-audio.js` makes the clips with Amazon Polly (voice Ayanda, South African English, neural). It skips clips that already exist. Commit the new `audio/` folder; the USB pack and the offline cache pick it up. For other voices and engines, and the cost, see [docs/voices.md](docs/voices.md). Amazon Polly has no Sesotho voice, so Sesotho needs recordings from a Sesotho speaker (add them to `audio/index.json` under `st`).
 
 ## Android phones
 

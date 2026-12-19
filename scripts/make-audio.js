@@ -3,7 +3,8 @@
 //
 //   node scripts/make-audio.js --dry              list what would be spoken and how many characters (no AWS needed)
 //   node scripts/make-audio.js                    generate missing clips into audio/ (neural voice Ayanda)
-//   node scripts/make-audio.js --generative       use the generative engine (more natural, a higher price per character)
+//   node scripts/make-audio.js --engine generative --voice Ayanda   another engine or voice (--generative is a short form)
+//   node scripts/make-audio.js --prune            after making clips, delete clips that index.json no longer lists
 //   node scripts/make-audio.js --region eu-west-1 use another region (the voice must be available there)
 //
 // Safe to repeat: clips that already exist are skipped, so you only ever pay for new or changed text.
@@ -11,20 +12,18 @@
 // Sesotho: Amazon Polly has no Sesotho voice, so Sesotho text is not generated here. Sesotho hints are read
 // by a Sesotho speaker's recordings (add them to index.json under "st") or stay silent until then.
 import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { hintFor } from '../engine.js';
+import { estimateUsd, fileFor, parseOptions, usd } from './polly-options.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const args = process.argv.slice(2);
 const flag = (n) => args.includes(n);
-const opt = (n, d) => (args.includes(n) ? args[args.indexOf(n) + 1] : d);
-
-const VOICE = opt('--voice', 'Ayanda'); // South African English
-const ENGINE = flag('--generative') ? 'generative' : 'neural';
-const REGION = opt('--region', 'us-east-1'); // not af-south-1: that region is switched off until you opt in
+let options;
+try { options = parseOptions(args); } catch (e) { console.error(e.message); process.exit(2); }
+const { voice: VOICE, engine: ENGINE, region: REGION } = options;
 const outDir = join(root, 'audio');
 
 // ---- collect every text that can be shown to a learner ----
@@ -50,15 +49,15 @@ for (const p of packs) {
 const list = [...texts].filter((t) => t && t.trim()).sort();
 const chars = list.reduce((n, t) => n + t.length, 0);
 console.log(`${list.length} texts, ${chars} characters. Voice ${VOICE}, engine ${ENGINE}, region ${REGION}.`);
+console.log(`Estimated cost if every clip is new: ${usd(estimateUsd(chars, ENGINE))} (${ENGINE}). Clips already in audio/ for this voice and engine are skipped.`);
 if (flag('--dry')) { for (const t of list.slice(0, 8)) console.log('  ' + t); console.log('  ...'); process.exit(0); }
 
 // ---- generate ----
-const fileFor = (t) => createHash('sha1').update(`${VOICE}|${ENGINE}|${t}`).digest('hex').slice(0, 16) + '.mp3';
 mkdirSync(outDir, { recursive: true });
 let made = 0;
 const en = {};
 for (const t of list) {
-  const f = fileFor(t);
+  const f = fileFor(VOICE, ENGINE, t);
   en[t] = f;
   if (existsSync(join(outDir, f))) continue;
   // execFileSync passes the text as one argument, never through a shell.
@@ -72,4 +71,11 @@ let st = {};
 const idxPath = join(outDir, 'index.json');
 if (existsSync(idxPath)) { try { st = JSON.parse(readFileSync(idxPath, 'utf8')).st ?? {}; } catch { /* start fresh */ } }
 writeFileSync(idxPath, JSON.stringify({ voice: VOICE, engine: ENGINE, lang: 'en-ZA', en, st }, null, 1) + '\n');
+// --prune: delete clips in audio/ that index.json no longer lists (old voice or old text), so they do not ship in the USB pack or the app.
+if (flag('--prune')) {
+  const used = new Set([...Object.values(en), ...Object.values(st)]);
+  let gone = 0;
+  for (const f of readdirSync(outDir)) if (f.endsWith('.mp3') && !used.has(f)) { unlinkSync(join(outDir, f)); gone++; }
+  console.log(`Pruned ${gone} unused clips (git can restore them).`);
+}
 console.log(`Done. ${made} new clips, ${list.length - made} already there. Wrote audio/index.json.`);
