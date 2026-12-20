@@ -11,6 +11,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # The four signing secrets live in the "release" environment. A run waits for the owner's approval
+    # and only branch feat/build and tags android-v* may use it (set in Settings, Environments).
+    environment: release
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
